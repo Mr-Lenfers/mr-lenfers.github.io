@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/lib/lw-gate.js?v=2" data-mode="all"></script><script src="/warp-in.js?v=6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herrn Lenfers’ Lerngalaxie</title>
+<meta name="theme-color" content="#f6f7f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22%232c5ea8%22/%3E%3C/svg%3E">
+<style>
+/* Herrn Lenfers’ Lerngalaxie – Startseite (Lehrkraft-Ansicht)
+   Look: hell, ruhig, aufgeräumt. Eine Akzentfarbe, weiße Kacheln, Systemschrift.
+   Farben zentral in :root ändern. */
+:root{color-scheme:light;
+  --bg:#f6f7f9;--card:#ffffff;--ink:#18212f;--mut:#5d6675;--soft:#8a93a3;--line:#e3e6eb;--line2:#d3d8df;
+  --acc:#2c5ea8;--acc2:#234c89;--accSoft:#eaf1fb;--ok:#1d7a52;--okSoft:#e6f4ed;
+  --r:14px;--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* Kopfleiste */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.topIn{display:flex;align-items:center;gap:14px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;flex:1}
+.mark svg{width:30px;height:30px;flex:none}
+.mark small{display:block;font-weight:500;font-size:12.5px;color:var(--soft);line-height:1.2}
+.topBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.tbtn:hover{border-color:var(--acc);color:var(--acc)}
+.tbtn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.tbtn.primary:hover{background:var(--acc2);color:#fff}
+
+/* Startbereich */
+.hero{padding-top:44px;padding-bottom:26px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.subj{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 10px;cursor:pointer}
+.subj:hover{border-color:var(--acc);color:var(--acc)}
+.subj i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.sub{margin:0 0 24px;font-size:18px;color:var(--mut);max-width:38em}
+.search{position:relative;display:block;width:min(100%,460px)}
+.search input{width:100%;font:16px var(--sans);padding:12px 42px 12px 44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);min-height:48px}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accSoft)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;pointer-events:none;stroke:var(--soft)}
+.q-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:15px}
+.q-clear:hover{background:var(--bg)}
+.q-clear[hidden]{display:none}
+
+/* Reiter */
+.tabbar{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;color:var(--mut);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs button:hover{background:var(--card);border-color:var(--line);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--card);border-color:var(--line2);color:var(--ink);box-shadow:0 1px 2px rgba(24,33,47,.06)}
+.tabs .n{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);background:var(--bg);border-radius:6px;padding:1px 7px}
+.tabs button[aria-selected=true] .n{background:var(--accSoft);color:var(--acc)}
+
+/* Kacheln */
+#panels{padding-top:26px;padding-bottom:56px}
+.panel[hidden]{display:none}
+.intro-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.intro{margin:0;color:var(--mut);font-size:16px;max-width:52em}
+.search-back{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:7px 13px;font-weight:600;font-size:14px}
+.search-back:hover{border-color:var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--line2);box-shadow:0 10px 24px -14px rgba(24,33,47,.28);transform:translateY(-2px)}
+.card:has(.card-link:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.card-link{text-decoration:none}
+.card-link::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.card-link:focus-visible{outline:none}
+.head{display:flex;align-items:center;gap:13px}
+.ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:var(--t)}
+.ico img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:650}
+.sec{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:1px}
+.desc{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;font-weight:600;background:var(--bg);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 8px;line-height:1.6}
+.tags span.ki{background:var(--okSoft);border-color:#cde8da;color:var(--ok)}
+.tags span.own{background:var(--accSoft);border-color:#d3e1f5;color:var(--acc)}
+.go{margin-top:auto;font-weight:650;font-size:14.5px;color:var(--acc)}
+.go::after{content:" →";transition:margin .15s}
+.card:hover .go::after{margin-left:4px}
+.pair{position:relative;z-index:2;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none;border-bottom:1px dashed currentColor}
+.pair:hover{color:var(--acc2)}
+.empty{color:var(--mut)}
+.placeholder{display:flex;flex-direction:column;justify-content:center;gap:6px;border:1.5px dashed var(--line2);border-radius:var(--r);padding:18px;color:var(--mut);font-size:14.5px;background:transparent}
+.placeholder b{color:var(--ink);font-size:15.5px}
+.placeholder code{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:30px}
+footer button{border:0;background:none;color:var(--mut);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:640px){.mark small{display:none}.tbtn .long{display:none}.hero{padding-top:30px}.sub{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.card,.go::after{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topIn">
+  <a class="mark" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8.5" fill="#2c5ea8"/><ellipse cx="16" cy="16" rx="14" ry="4.6" fill="none" stroke="#2c5ea8" stroke-width="1.8" transform="rotate(-20 16 16)" stroke-dasharray="30 8" stroke-dashoffset="-3"/><circle cx="13" cy="13" r="2.4" fill="#fff" opacity=".35"/></svg>
+    <span>Lerngalaxie<small>Simon Lenfers · Deutsch &amp; Englisch</small></span>
+  </a>
+  <div class="topBtns">
+    <a class="tbtn primary" href="/academy/">🚀 <span>Academy<span class="long"> für Lernende</span></span></a>
+  </div>
+</div></header>
+
+<section class="wrap hero">
+  <div class="eyebrow" id="subjects"></div>
+  <h1>Herrn Lenfers’ Lerngalaxie</h1>
+  <p class="sub">Übungsseiten, Escape Rooms und Werkzeuge für den Deutsch- und Englischunterricht – an einem Ort.</p>
+  <label class="search"><input type="search" id="q" placeholder="Suchen, z. B. Simple Past oder Timer" aria-label="Suchen" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="q-clear" id="qClear" aria-label="Suche löschen" hidden>✕</button></label>
+</section>
+
+<div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
+<main class="wrap" id="panels"></main>
+
+<footer><div class="wrap">
+  <span>Herrn Lenfers’ Lerngalaxie</span>
+  <span>Lernenden-Adresse: <b>mr-lenfers.github.io/academy</b> · <button type="button" onclick="window.LWGate&&LWGate.lock()">Dieses Gerät sperren</button></span>
+</div></footer>
+
+<script>
+{
+/* ======================================================================
+   INHALT – hier neue Reiter oder Seiten ergänzen.
+   Neuer Reiter:  { id:"...", title:"...", intro:"...", items:[ ... ] }
+   Neue Seite:    { icon:"🎯", title:"...", info:"Kurzbeschreibung · Schildchen · Schildchen", href:"/ordner/" }
+   Erster Teil von „info“ = Beschreibung, alle weiteren (mit „ · “ getrennt) = Schildchen.
+   „own: true“ markiert selbst gebaute Seiten. Eine Seite darf in mehreren Reitern stehen.
+   Die Seiten werden automatisch alphabetisch sortiert.
+   ====================================================================== */
+const PAGES = {
+  comm:      { icon: "✉️", own: true, title: "Communication Training Centre", info: "Übungsseite: E-Mails, persönliche Briefe, Bewerbungen und Telefonate · Englisch · Klasse 11 · drei Stufen · Spickzettel", href: "/communication-training/" },
+  schreib:   { icon: "🖋️", title: "Schreibwerkstatt", info: "KI-Feedback zu Texten von Lernenden – getippt oder handschriftlich (Foto), mit Ampel-Kriterien, Fehlern und nächsten Schritten · alle Fächer · Lehrkraft-Ansicht mit Notenvorschlag · mit KI-Feedback", href: "/schreibwerkstatt/#lehrer" },
+  statement: { icon: "🪧", title: "Statement-Wand", info: "Mini-Präsentation für den Beamer: Statements, Meinungslinie, Zwei Seiten, Vier Ecken – Lernende positionieren sich im Raum · Beamer · Diskussion", href: "/statement-wand/" },
+  ab:        { icon: "📝", title: "Arbeitsblatt-Werkstatt", info: "Arbeitsblätter zusammenklicken – Claude baut daraus Word/PDF mit Lösung, Tafelbild oder Erwartungshorizont · alle Fächer · Differenzierung", href: "/arbeitsblatt-werkstatt/" },
+  ideen:     { icon: "💡", iconImg: "/ideen-board/ideen-icon.png", title: "Ideen-Board", info: "Pinnwand wie Padlet & TaskCards – Lernende pinnen live per QR-Code mit · Spalten · Mindmap · Bilder & Links", href: "/ideen-board/" },
+  listen:    { icon: "🎧", title: "Listening Studio", info: "Hörverstehen finden oder erstellen – echte Aufnahmen oder eigener KI-Hörtext, mit fertigem Arbeitsblatt · A1–C2 · Lösung & Notenschlüssel · MP3", href: "/hoerverstehen/" },
+  academy:   { icon: "🚀", title: "Lerngalaxie Academy (für Lernende)", info: "Die Seite für deine Lernenden – nur freigegebene Inhalte, keine Lehrkraft-Werkzeuge · Link: mr-lenfers.github.io/academy", href: "/academy/", link: { t: "QR-Code für den Beamer zeigen", href: "/academy/#qr" } },
+  qr:        { icon: "📱", title: "QR-Code-Generator", info: "QR-Codes für Links, Texte, WLAN oder E-Mail – groß am Beamer, als Bild oder Druckblatt · kostenlos · Codes laufen nie ab", href: "/qr-code/" },
+  timer:     { icon: "⏱️", title: "Timer", info: "Großer Beamer-Timer: Countdown, Stoppuhr und Abläufe wie Think-Pair-Share · Vollbild · auch als Mini-Timer", href: "/timer/" },
+  automat:   { icon: "🎰", title: "Der Freiwilligen-Automat", info: "Zufallsauswahl und Gruppen-Generator für die Klasse · Klassen anlegen · Joker · Rollen", href: "/randomizer/" },
+  exit:      { icon: "🎟", title: "Exit Ticket", info: "Stundenabschluss per QR-Code: Selbsteinschätzung, Quizfrage, offene Fragen · Live-Auswertung", href: "/exit-ticket/" },
+  talk:      { icon: "🎙️", title: "Talk Roulette", info: "Sprechtraining: Themen-Roulette mit Vorbereitungs- und Sprechzeit · Speaking · Beamer", href: "/talk-roulette/" },
+  fighters:  { icon: "🥊", title: "Word Fighters", info: "Vokabel-Duell für zwei Personen oder Teams an einem iPad · eigene Wortlisten · Vokabeln", href: "/vokabel-duell/" },
+  voyager:   { icon: "🛰️", title: "Vocab Voyager", info: "Vokabeln allein üben wie in einer Sprach-App – mit Wiederholung nach Lernstand und Vokabeltest · 17 Wortpakete · eigene Listen", href: "/academy/vokabeln/?lg" },
+  dojo:      { icon: "🥋", title: "Operator Dojo", info: "Abi-Operatoren trainieren: Lernkarten, Anforderungsbereiche, Fehler finden · Oberstufe", href: "/operatoren-dojo/" },
+  peer:      { icon: "⭐", title: "Two Stars and a Wish", info: "Peer-Feedback: zwei Stärken und ein Wunsch zu Texten oder Präsentationen · Feedback", href: "/peer-feedback/" },
+  eng:       { icon: "⚙️", title: "Engineering Grammar Lab", info: "Alle Zeiten und Strukturen mit Technik-Themen · Spickzettel & Live-Quiz · Berufskolleg", href: "/engineering-lab/" },
+  tense:     { icon: "⏳", title: "Tense Quest", info: "Alle Zeiten bis Klasse 10 – einzeln, als Paare und gemischt · Spickzettel & Live-Quiz · Klasse 10", href: "/tense-quest/" },
+  past:      { icon: "📖", title: "Simple Past Quest", info: "Simple Past: regelmäßig, unregelmäßig, Verneinung und Fragen · Spickzettel & Live-Quiz · Klasse 9/10", href: "/simple-past-quest/" },
+  wyim:      { icon: "🖼", title: "What’s Yours Is Mine", info: "Escape Room zur Textanalyse (Guardian-Artikel über Kunst und Instagram) · Leistungskurs · 60–90 Minuten · mit KI-Feedback", href: "/whats-yours-is-mine/" },
+  doom:      { icon: "🌱", title: "Doom Loop", info: "Escape Room zur Sachtextanalyse (Klima-Fatalismus) · Oberstufe · 60–90 Minuten · mit KI-Feedback", href: "/doom-loop/" },
+  dragon:    { icon: "🐉", title: "Slay the Dragon", info: "Escape Room zur Kurzgeschichte „The Dragon“: zusammenfassen und charakterisieren · Klasse 11 · 60 Minuten · mit KI-Feedback", href: "/slay-the-dragon/", link: { t: "Schritt 2: Slay the Dragon Part 2", href: "/short-story-lab/" } },
+  dragon2:   { icon: "🐉", title: "Slay the Dragon Part 2", info: "Lernpfad zur Textanalyse von „The Dragon“ für zwei Doppelstunden · Klasse 11 (B2) · Checkpoints · mit KI-Feedback", href: "/short-story-lab/", link: { t: "Schritt 1: Slay the Dragon", href: "/slay-the-dragon/" } },
+  gtd3:      { icon: "🥙", title: "Grand Theft Döner 3: Tomorrow Never Döners", info: "Escape Room zu will & going to · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-3/" },
+  gtd4:      { icon: "🥙", title: "Grand Theft Döner 4: Been There, Döner That", info: "Escape Room zu Simple Past & Present Perfect · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-4/" },
+  gtd5:      { icon: "🥙", title: "Grand Theft Döner 5: Back to the Döner", info: "Escape-Room-Finale: alle Zeiten gemischt · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-5/" },
+  gtd6:      { icon: "🥙", title: "Grand Theft Döner 6: Smooth Operators", info: "Escape Room zu Adjektiven & Adverbien · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-6/" },
+};
+const P = PAGES;
+const SECTIONS = [
+  { id: "meine", title: "Meine Seiten", intro: "Deine selbst gebauten Seiten. Neue Übungsseiten und Escape Rooms landen hier.", items: [P.comm],
+    placeholder: { t: "Nächste eigene Seite", s: "Sag Claude z. B.: <code>Bau mir einen Escape Room zu …</code>" } },
+  { id: "deutsch", title: "Deutsch", dot: "#b4473c", intro: "Für Deutsch/Kommunikation: Texte schreiben und überarbeiten, Positionen beziehen, Ideen sammeln.", items: [P.schreib, P.statement, P.ab, P.ideen],
+    placeholder: { t: "Platz für Deutsch-Seiten", s: "Sag Claude z. B.: <code>Bau mir eine Übungsseite zur Kommasetzung für …</code>" } },
+  { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
+  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.wyim, P.doom, P.dragon, P.dragon2, P.gtd3, P.gtd4, P.gtd5, P.gtd6] },
+  { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib, P.academy] },
+];
+
+/* ---------- Darstellung (muss nicht angepasst werden) ---------- */
+const TINTS = ["#fde8e6", "#e3edfb", "#e2f3ea", "#fdf1d8", "#ede8fb", "#def2f4", "#fbe9dc"];
+const $ = id => document.getElementById(id);
+const tabs = $("tabs"), panels = $("panels"), q = $("q"), qClear = $("qClear");
+const el = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); kids.forEach(k => e.append(k)); return e; };
+const byTitle = (a, b) => a.title.localeCompare(b.title, "de", { numeric: true, sensitivity: "base" });
+const tintOf = (() => { const m = new Map(); return i => { if (!m.has(i.href)) m.set(i.href, TINTS[m.size % TINTS.length]); return m.get(i.href); }; })();
+function card(i, s, showSec) {
+  const parts = (i.info || "").split(" · ").filter(Boolean);
+  const desc = parts.shift() || "";
+  const tags = parts.map(t => el("span", { className: /KI-Feedback/i.test(t) ? "ki" : "", textContent: t }));
+  if (i.own) tags.unshift(el("span", { className: "own", textContent: "selbst gebaut" }));
+  const ico = el("div", { className: "ico" }, i.iconImg ? [el("img", { src: i.iconImg, alt: "" })] : []);
+  if (!i.iconImg) ico.textContent = i.icon || "✨";
+  ico.style.setProperty("--t", tintOf(i));
+  const c = el("article", { className: "card" }, [
+    el("div", { className: "head" }, [ico, el("div", {}, [...(showSec ? [el("span", { className: "sec", textContent: s.title })] : []), el("h3", {}, [el("a", { className: "card-link", href: i.href, textContent: i.title })])])]),
+    el("p", { className: "desc", textContent: desc }),
+    ...(tags.length ? [el("div", { className: "tags" }, tags)] : []),
+    ...(i.link ? [el("a", { className: "pair", href: i.link.href, textContent: i.link.t })] : []),
+    el("span", { className: "go", textContent: "Öffnen", ariaHidden: "true" })
+  ]);
+  return c;
+}
+SECTIONS.forEach(s => s.items.sort(byTitle));
+SECTIONS.forEach(s => {
+  tabs.append(el("button", { role: "tab", id: "tab-" + s.id, onclick: () => { clearSearch(false); show(s.id); } }, [s.title, el("span", { className: "n", textContent: s.items.length })]));
+  const grid = el("div", { className: "grid" }, s.items.map(i => card(i, s, false)));
+  if (s.placeholder) { const ph = el("div", { className: "placeholder" }); ph.innerHTML = "<b>＋ " + s.placeholder.t + "</b><span>" + s.placeholder.s + "</span>"; grid.append(ph); }
+  panels.append(el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [el("div", { className: "intro-row" }, [el("p", { className: "intro", textContent: s.intro || "" })]), grid]));
+});
+/* Fach-Schildchen oben */
+SECTIONS.filter(s => s.dot).forEach(s => { const b = el("button", { type: "button", className: "subj", onclick: () => { clearSearch(false); show(s.id); document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth" }); } }, [el("i"), s.title]); b.style.setProperty("--c", s.dot); $("subjects").append(b); });
+
+const results = el("section", { className: "panel", id: "p-search", hidden: true });
+panels.append(results);
+let current = SECTIONS[0].id;
+function show(id) {
+  if (!SECTIONS.some(s => s.id === id)) id = SECTIONS[0].id;
+  current = id; results.hidden = true;
+  SECTIONS.forEach(s => { $("tab-" + s.id).setAttribute("aria-selected", s.id === id); $("p-" + s.id).hidden = s.id !== id; });
+  const tb = $("tab-" + id); tabs.scrollTo({ left: Math.max(0, tb.offsetLeft - 16) });
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function clearSearch(redraw = true) { q.value = ""; qClear.hidden = true; if (redraw) show(current); }
+qClear.addEventListener("click", () => { clearSearch(); q.focus(); });
+q.addEventListener("input", () => {
+  const raw = q.value.trim(), t = raw.toLowerCase();
+  qClear.hidden = !raw;
+  if (!t) { show(current); return; }
+  const hits = [], seen = new Set();
+  SECTIONS.forEach(s => s.items.forEach(i => { if (!seen.has(i.href) && (i.title + " " + (i.info || "") + " " + s.title).toLowerCase().includes(t)) { seen.add(i.href); hits.push([i, s]); } }));
+  hits.sort((a, b) => byTitle(a[0], b[0]));
+  SECTIONS.forEach(s => { $("tab-" + s.id).setAttribute("aria-selected", false); $("p-" + s.id).hidden = true; });
+  const curSec = SECTIONS.find(s => s.id === current) || SECTIONS[0];
+  results.replaceChildren(
+    el("div", { className: "intro-row" }, [el("p", { className: "intro", textContent: hits.length + " Treffer für „" + raw + "“" }), el("button", { type: "button", className: "search-back", textContent: "✕ Suche schließen · zurück zu „" + curSec.title + "“", onclick: () => clearSearch() })]),
+    hits.length ? el("div", { className: "grid" }, hits.map(([i, s]) => card(i, s, true))) : el("p", { className: "empty", textContent: "Nichts gefunden. Anderes Stichwort probieren?" })
+  );
+  results.hidden = false;
+});
+q.addEventListener("keydown", e => { if (e.key === "Escape" && q.value) { e.preventDefault(); clearSearch(); } });
+/* alte Reiter-Adressen (#escape, #grammatik …) weiter unterstützen */
+const OLD = { grammatik: "englisch", sonstiges: "werkzeuge" };
+const h0 = location.hash.slice(1); show(OLD[h0] || h0);
+}
+</script>
+<script src="/timer-widget.js?v=20261202-2" defer></script>
+</body>
+</html>

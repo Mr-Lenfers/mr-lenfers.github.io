@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script src="/warp-in.js?v=6"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
   ÜBUNGSSEITEN-VORLAGE – Hinweis für Claude:
   Eine einzige Datei, läuft ohne Server, ohne Konto, ohne Internet-Dienste (Fortschritt im Browser gespeichert).
@@ -28,6 +28,9 @@ h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
 /* App-Leiste: Level, XP, Serie, Abzeichen */
 .appbar{position:sticky;top:0;z-index:20;background:#f3f6f8e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .appbarIn{display:flex;align-items:center;gap:12px;min-height:64px}
+.homeLink{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.homeLink:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:720px){.homeLink .t{display:none}}
 .brand{font:700 18px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;font:600 12px var(--sans);color:var(--mut)}
 .hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -112,6 +115,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
 <body>
 
 <header class="appbar"><div class="wrap appbarIn">
+  <a class="homeLink" href="/" title="Zurück zur Lerngalaxie">← <span class="t">Lerngalaxie</span></a>
   <div class="brand" id="brand">Practice page<small></small></div>
   <div class="hud">
     <div class="hudItem" title="Your level">🎖️ <span class="lbl">Level</span> <b id="lvl">1</b><div class="lvlBar"><i id="lvlBar"></i></div></div>
