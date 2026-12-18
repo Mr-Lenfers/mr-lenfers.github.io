@@ -157,6 +157,7 @@ const PAGES = {
   eng:       { icon: "⚙️", title: "Engineering Grammar Lab", info: "Alle Zeiten und Strukturen mit Technik-Themen · Spickzettel & Live-Quiz · Berufskolleg", href: "/engineering-lab/" },
   tense:     { icon: "⏳", title: "Tense Quest", info: "Alle Zeiten bis Klasse 10 – einzeln, als Paare und gemischt · Spickzettel & Live-Quiz · Klasse 10", href: "/tense-quest/" },
   past:      { icon: "📖", title: "Simple Past Quest", info: "Simple Past: regelmäßig, unregelmäßig, Verneinung und Fragen · Spickzettel & Live-Quiz · Klasse 9/10", href: "/simple-past-quest/" },
+  hired:     { icon: "💼", own: true, title: "HIRED! – The Interview Escape", info: "Escape Room zu Getting a Job – Job Interview Preparation: Stellenanzeige, Anschreiben, Small Talk, Stärken, STAR-Methode · Englisch · Klasse 11 · 45 Minuten · Teams & Live-Ranking", href: "/job-interview-escape/" },
   wyim:      { icon: "🖼", title: "What’s Yours Is Mine", info: "Escape Room zur Textanalyse (Guardian-Artikel über Kunst und Instagram) · Leistungskurs · 60–90 Minuten · mit KI-Feedback", href: "/whats-yours-is-mine/" },
   doom:      { icon: "🌱", title: "Doom Loop", info: "Escape Room zur Sachtextanalyse (Klima-Fatalismus) · Oberstufe · 60–90 Minuten · mit KI-Feedback", href: "/doom-loop/" },
   dragon:    { icon: "🐉", title: "Slay the Dragon", info: "Escape Room zur Kurzgeschichte „The Dragon“: zusammenfassen und charakterisieren · Klasse 11 · 60 Minuten · mit KI-Feedback", href: "/slay-the-dragon/", link: { t: "Schritt 2: Slay the Dragon Part 2", href: "/short-story-lab/" } },
@@ -164,12 +165,12 @@ const PAGES = {
 };
 const P = PAGES;
 const SECTIONS = [
-  { id: "meine", title: "Meine Seiten", intro: "Deine selbst gebauten Seiten. Neue Übungsseiten und Escape Rooms landen hier.", items: [P.comm],
+  { id: "meine", title: "Meine Seiten", intro: "Deine selbst gebauten Seiten. Neue Übungsseiten und Escape Rooms landen hier.", items: [P.comm, P.hired],
     placeholder: { t: "Nächste eigene Seite", s: "Sag Claude z. B.: <code>Bau mir einen Escape Room zu …</code>" } },
   { id: "deutsch", title: "Deutsch", dot: "#b4473c", intro: "Für Deutsch/Kommunikation: Texte schreiben und überarbeiten, Positionen beziehen, Ideen sammeln.", items: [P.schreib, P.statement, P.ab, P.ideen],
     placeholder: { t: "Platz für Deutsch-Seiten", s: "Sag Claude z. B.: <code>Bau mir eine Übungsseite zur Kommasetzung für …</code>" } },
-  { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
-  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.wyim, P.doom, P.dragon, P.dragon2] },
+  { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.hired, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
+  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.hired, P.wyim, P.doom, P.dragon, P.dragon2] },
   { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib, P.academy] },
 ];
 
