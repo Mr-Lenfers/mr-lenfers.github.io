@@ -161,10 +161,6 @@ const PAGES = {
   doom:      { icon: "🌱", title: "Doom Loop", info: "Escape Room zur Sachtextanalyse (Klima-Fatalismus) · Oberstufe · 60–90 Minuten · mit KI-Feedback", href: "/doom-loop/" },
   dragon:    { icon: "🐉", title: "Slay the Dragon", info: "Escape Room zur Kurzgeschichte „The Dragon“: zusammenfassen und charakterisieren · Klasse 11 · 60 Minuten · mit KI-Feedback", href: "/slay-the-dragon/", link: { t: "Schritt 2: Slay the Dragon Part 2", href: "/short-story-lab/" } },
   dragon2:   { icon: "🐉", title: "Slay the Dragon Part 2", info: "Lernpfad zur Textanalyse von „The Dragon“ für zwei Doppelstunden · Klasse 11 (B2) · Checkpoints · mit KI-Feedback", href: "/short-story-lab/", link: { t: "Schritt 1: Slay the Dragon", href: "/slay-the-dragon/" } },
-  gtd3:      { icon: "🥙", title: "Grand Theft Döner 3: Tomorrow Never Döners", info: "Escape Room zu will & going to · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-3/" },
-  gtd4:      { icon: "🥙", title: "Grand Theft Döner 4: Been There, Döner That", info: "Escape Room zu Simple Past & Present Perfect · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-4/" },
-  gtd5:      { icon: "🥙", title: "Grand Theft Döner 5: Back to the Döner", info: "Escape-Room-Finale: alle Zeiten gemischt · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-5/" },
-  gtd6:      { icon: "🥙", title: "Grand Theft Döner 6: Smooth Operators", info: "Escape Room zu Adjektiven & Adverbien · Klasse 10 · 45 Minuten", href: "/grand-theft-doener-6/" },
 };
 const P = PAGES;
 const SECTIONS = [
@@ -173,7 +169,7 @@ const SECTIONS = [
   { id: "deutsch", title: "Deutsch", dot: "#b4473c", intro: "Für Deutsch/Kommunikation: Texte schreiben und überarbeiten, Positionen beziehen, Ideen sammeln.", items: [P.schreib, P.statement, P.ab, P.ideen],
     placeholder: { t: "Platz für Deutsch-Seiten", s: "Sag Claude z. B.: <code>Bau mir eine Übungsseite zur Kommasetzung für …</code>" } },
   { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
-  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.wyim, P.doom, P.dragon, P.dragon2, P.gtd3, P.gtd4, P.gtd5, P.gtd6] },
+  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.wyim, P.doom, P.dragon, P.dragon2] },
   { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib, P.academy] },
 ];
 

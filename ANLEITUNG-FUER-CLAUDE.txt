@@ -68,7 +68,7 @@ Die Startseite (`/`) ist die volle Lehrkraft-Ansicht (Werkzeuge, Ideen-Board, Sc
 - **Neue Seite:** Ordner anlegen, Kachel in `SECTIONS` ergänzen (`href: "/ordner/"`). Absolute Pfade wie `/lib/…` funktionieren nur
   auf einer Benutzer-Seite (`name.github.io`), nicht in einem Unterordner-Projekt.
 - **Neuer Escape Room („Bau mir einen Escape Room zu …“):** Technik eines vorhandenen Raums übernehmen – bevorzugt
-  `_vorlagen/escape-room/` (falls vorhanden), sonst `grand-theft-doener-3/` kopieren. Neuer Ordner (klein, ohne Umlaute), eigenes
+  `_vorlagen/escape-room/`. Neuer Ordner (klein, ohne Umlaute), eigenes
   Raum-Kürzel (`?room=…`), Story/Design/Aufgaben/Lösungen passend zu Fach und Klasse NEU, Titel der Lehrkraft-Ansicht (`DEFAULT_TITLE`)
   mit dem Namen der Lehrkraft, Kachel in `SECTIONS`. Ranking & Lehrkraft-Ansicht laufen über die vorhandene `er-config.js` – Script NICHT ändern.
   Sprache = Unterrichtssprache des Fachs (Englisch-Räume auf Englisch, sonst Deutsch). Bei deutschen Räumen die GESAMTE Oberfläche
