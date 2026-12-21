@@ -51,7 +51,7 @@ h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;font-weight:700;letter-spaci
 
 /* Reiter */
 .tabbar{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px 0}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;color:var(--mut);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600;font-size:15px;white-space:nowrap}
 .tabs button:hover{background:var(--card);border-color:var(--line);color:var(--ink)}
@@ -99,6 +99,33 @@ footer button{border:0;background:none;color:var(--mut);font-weight:600;padding:
 
 @media(max-width:640px){.mark small{display:none}.tbtn .long{display:none}.hero{padding-top:30px}.sub{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.card,.go::after{transition:none}.card:hover{transform:none}}
+/* Kacheln bearbeiten: Stift, Reihenfolge, Bearbeitungsfenster (Update 1.2) */
+.pen{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--mut);cursor:pointer;opacity:.75;transition:opacity .15s,border-color .15s,color .15s}
+.pen svg{width:16px;height:16px}.pen:hover,.pen:focus-visible{opacity:1;border-color:var(--acc);color:var(--acc)}
+.card:has(.pen) h3{padding-right:34px}
+.arr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.arr-btn{font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.arr-btn:hover{border-color:var(--acc);color:var(--acc)}.arr-done{background:var(--acc);border-color:var(--acc);color:#fff}.arr-done:hover{background:var(--acc2);color:#fff}
+.arr-help{font-size:14px;color:var(--mut)}
+.arranging .card{outline:2px dashed var(--line2);outline-offset:3px}.arranging .card-link::before{display:none}.arranging .card-link{pointer-events:none;color:var(--ink)}.arranging .pair,.arranging .placeholder{display:none}
+.mover{position:relative;z-index:3;display:flex;gap:6px;margin-top:auto}
+.mover button{width:44px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--accSoft);color:var(--acc);font-size:15px;cursor:pointer}
+.mover button:disabled{opacity:.35;cursor:default}
+#editor{width:min(560px,94vw);max-height:92vh;padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -20px rgba(24,33,47,.45)}
+#editor::backdrop{background:rgba(24,33,47,.35);backdrop-filter:blur(2px)}
+.ed{display:flex;flex-direction:column;gap:12px;padding:22px 24px 20px}
+.ed h3{margin:0 0 2px;font-size:19px}.ed label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
+.ed input,.ed textarea{font:inherit;font-size:15.5px;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;resize:vertical}
+.ed input:focus,.ed textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accSoft)}
+.ed-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ed-sym{display:flex;gap:10px;align-items:flex-end}.ed-sym label{width:110px}.ed-sym input{font-size:22px;text-align:center;padding:5px}
+.ed-emo{display:flex;flex-wrap:wrap;gap:4px}.ed-emo button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:18px;cursor:pointer}.ed-emo button:hover{border-color:var(--acc)}
+.ed-msg{min-height:1.2em;margin:0;font-size:14px;color:#b45309}
+.ed-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ed-actions span{flex:1}
+.ed-ghost,.ed-primary{font:inherit;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:10px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.ed-ghost:hover{border-color:var(--acc);color:var(--acc)}.ed-primary{background:var(--acc);color:#fff;border-color:var(--acc)}.ed-primary:disabled{opacity:.6;cursor:wait}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:560px){.ed-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -121,6 +148,16 @@ footer button{border:0;background:none;color:var(--mut);font-weight:600;padding:
 
 <div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
 <main class="wrap" id="panels"></main>
+<dialog id="editor" aria-labelledby="edTitle"><form class="ed" onsubmit="return false">
+  <h3 id="edTitle">Kachel bearbeiten</h3>
+  <label>Name<input id="edName" maxlength="70" autocomplete="off"></label>
+  <label>Beschreibung<textarea id="edDesc" rows="3" maxlength="220"></textarea></label>
+  <div class="ed-row"><label>Schildchen 1<input id="edTag1" maxlength="32" autocomplete="off"></label><label>Schildchen 2<input id="edTag2" maxlength="32" autocomplete="off"></label><label>Schildchen 3<input id="edTag3" maxlength="32" autocomplete="off"></label></div>
+  <div class="ed-sym"><label>Symbol<input id="edIcon" maxlength="8" autocomplete="off"></label><div class="ed-emo" id="edEmo" aria-label="Symbol auswählen"></div></div>
+  <p id="edMsg" class="ed-msg" role="status"></p>
+  <div class="ed-actions"><button type="button" id="edReset" class="ed-ghost">Original wiederherstellen</button><span></span><button type="button" id="edCancel" class="ed-ghost">Abbrechen</button><button type="button" id="edSave" class="ed-primary">Speichern</button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <footer><div class="wrap">
   <span>Herrn Lenfers’ Lerngalaxie</span>
@@ -128,6 +165,7 @@ footer button{border:0;background:none;color:var(--mut);font-weight:600;padding:
 </div></footer>
 
 <script src="/academy/klassen.js?v=1"></script>
+<script src="/lib/tools-config.js"></script>
 <script>
 {
 /* ======================================================================
@@ -206,18 +244,158 @@ function card(i, s, showSec) {
   ]);
   return c;
 }
-SECTIONS.forEach(s => s.items.sort(byTitle));
-SECTIONS.forEach(s => {
-  tabs.append(el("button", { role: "tab", id: "tab-" + s.id, onclick: () => { clearSearch(false); show(s.id); } }, [s.title, el("span", { className: "n", textContent: s.items.length })]));
-  const grid = el("div", { className: "grid" }, s.items.map(i => card(i, s, false)));
-  if (s.placeholder) { const ph = el("div", { className: "placeholder" }); ph.innerHTML = "<b>＋ " + s.placeholder.t + "</b><span>" + s.placeholder.s + "</span>"; grid.append(ph); }
-  panels.append(el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [el("div", { className: "intro-row" }, [el("p", { className: "intro", textContent: s.intro || "" })]), grid]));
-});
-/* Fach-Schildchen oben */
-SECTIONS.filter(s => s.dot).forEach(s => { const b = el("button", { type: "button", className: "subj", onclick: () => { clearSearch(false); show(s.id); document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth" }); } }, [el("i"), s.title]); b.style.setProperty("--c", s.dot); $("subjects").append(b); });
+/* ---------- Kacheln bearbeiten (Update 1.2) ----------
+   Stift auf jeder Kachel: Name, Beschreibung, Schildchen, Symbol; Reihenfolge pro Reiter.
+   Gespeichert über das Lerngalaxie-Script (Aktion acaCfgSet, Schlüssel lw-kacheln-1 … 8) – gilt auf allen Geräten.
+   Nur auf entsperrten Lehrkraft-Geräten sichtbar. Ohne Änderungen gilt der Katalog oben (alphabetisch). */
+const EDIT_KEYS = ["lw-kacheln-1", "lw-kacheln-2", "lw-kacheln-3", "lw-kacheln-4", "lw-kacheln-5", "lw-kacheln-6", "lw-kacheln-7", "lw-kacheln-8"], EDIT_PART = 190, EDIT_MAX = 40;
+const pack = s => btoa(unescape(encodeURIComponent(s))), unpack = s => decodeURIComponent(escape(atob(s)));
+const teacherToken = () => { try { return localStorage.getItem("lw-teacher") || ""; } catch (e) { return ""; } };
+const TEACHER = !!teacherToken();
+const splitInfo = info => { const p = (info || "").split(" · ").filter(Boolean); return { d: p.shift() || "", g: p }; };
+const ORIG = new Map();
+SECTIONS.forEach(s => s.items.forEach(i => { if (!ORIG.has(i.href)) ORIG.set(i.href, { title: i.title, info: i.info || "", icon: i.icon || "", iconImg: i.iconImg || "" }); }));
+let EDIT = { t: {}, o: {} }, remoteUsed = EDIT_KEYS.map(() => false);
+try { const c = JSON.parse(localStorage.getItem("lw-kacheln") || "null"); if (c && c.t && c.o) EDIT = c; } catch (e) {}
+function applyEdits() {
+  const seen = new Set();
+  SECTIONS.forEach(s => {
+    s.items.forEach(i => {
+      if (seen.has(i)) return; seen.add(i);
+      const o = ORIG.get(i.href), e = EDIT.t[i.href] || {}, oi = splitInfo(o.info);
+      i.title = e.n || o.title;
+      i.info = [e.d || oi.d, ...(e.g != null ? e.g.split("|").filter(Boolean) : oi.g)].join(" · ");
+      if (e.b) { i.icon = e.b; i.iconImg = ""; } else { i.icon = o.icon; i.iconImg = o.iconImg; }
+    });
+    const ord = EDIT.o[s.id] || null;
+    s.items.sort((x, y) => { if (ord) { const a = ord.indexOf(x.href), c = ord.indexOf(y.href); if (a !== -1 || c !== -1) return (a === -1 ? 1e4 : a) - (c === -1 ? 1e4 : c); } return byTitle(x, y); });
+  });
+}
+applyEdits();
+const toolsApi = () => window.LW_TOOLS_API || "";
+async function callTools(body) {
+  const r = await fetch(toolsApi(), { method: "POST", body: JSON.stringify(body) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || "Speichern fehlgeschlagen"); return j;
+}
+async function saveEdits() {
+  if (!toolsApi()) throw new Error("Script-Adresse fehlt");
+  const text = JSON.stringify(EDIT), packed = pack(text), parts = [];
+  for (let i = 0; i < packed.length; i += EDIT_PART) parts.push(packed.slice(i, i + EDIT_PART));
+  if (parts.length > EDIT_KEYS.length * EDIT_MAX) throw new Error("Zu viele Änderungen auf einmal.");
+  for (let k = 0; k < EDIT_KEYS.length; k++) {
+    const chunk = parts.slice(k * EDIT_MAX, (k + 1) * EDIT_MAX);
+    if (!chunk.length && !remoteUsed[k]) continue;
+    await callTools({ action: "acaCfgSet", token: teacherToken(), k: EDIT_KEYS[k], missionen: chunk });
+    remoteUsed[k] = chunk.length > 0;
+  }
+  try { localStorage.setItem("lw-kacheln", text); } catch (e) {}
+}
+async function loadEdits() {
+  if (!toolsApi()) return;
+  try {
+    const j = await callTools({ action: "acaCfgGet" }), cfg = j.cfg || {}; let text = "";
+    EDIT_KEYS.forEach((k, i) => { const a = cfg[k]; remoteUsed[i] = Array.isArray(a) && a.length > 0; if (Array.isArray(a)) text += a.join(""); });
+    if (text) text = unpack(text);
+    const next = text ? JSON.parse(text) : { t: {}, o: {} }; if (!next.t || !next.o) return;
+    if (JSON.stringify(next) !== JSON.stringify(EDIT)) { EDIT = next; try { localStorage.setItem("lw-kacheln", JSON.stringify(next)); } catch (e) {} applyEdits(); if (!arranging) { build(); show(current); } }
+  } catch (e) {}
+}
+let toastTimer = 0;
+function toast(msg) { const x = $("toast"); x.textContent = msg; x.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => x.hidden = true, 3200); }
+
+const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+let arranging = null, orderBefore = "";
+function tile(i, s, showSec) {
+  const c = card(i, s, showSec);
+  if (arranging === s.id && !showSec) {
+    const pos = s.items.indexOf(i), mv = el("div", { className: "mover" });
+    [["◀", -1, "nach vorne"], ["▶", 1, "nach hinten"]].forEach(([tx, d, l]) => mv.append(el("button", { type: "button", textContent: tx, ariaLabel: i.title + " " + l + " verschieben", disabled: pos + d < 0 || pos + d >= s.items.length, onclick: () => moveTile(s, i.href, d) })));
+    c.querySelector(".go").replaceWith(mv);
+  } else if (TEACHER) {
+    const pen = el("button", { type: "button", className: "pen", title: "Kachel bearbeiten", ariaLabel: i.title + " bearbeiten" });
+    pen.innerHTML = PEN; pen.onclick = e => { e.preventDefault(); e.stopPropagation(); openEditor(i.href); };
+    c.append(pen);
+  }
+  return c;
+}
+function arrangeBar(s) {
+  if (!TEACHER || s.items.length < 2) return [];
+  if (arranging !== s.id) return [el("div", { className: "arr" }, [el("button", { type: "button", className: "arr-btn", textContent: "⇅ Reihenfolge ändern", onclick: () => startArrange(s.id) })])];
+  return [el("div", { className: "arr" }, [
+    el("span", { className: "arr-help", textContent: "Mit ◀ ▶ verschieben" }),
+    el("button", { type: "button", className: "arr-btn", textContent: "A–Z", title: "Wieder alphabetisch sortieren", onclick: () => alphaArrange(s) }),
+    el("button", { type: "button", className: "arr-btn arr-done", textContent: "Fertig", onclick: finishArrange })])];
+}
+function build() {
+  tabs.replaceChildren(); panels.querySelectorAll(".panel:not(#p-search)").forEach(n => n.remove());
+  SECTIONS.forEach(s => {
+    tabs.append(el("button", { role: "tab", id: "tab-" + s.id, onclick: () => { if (arranging) finishArrange(); clearSearch(false); show(s.id); } }, [s.title, el("span", { className: "n", textContent: s.items.length })]));
+    const grid = el("div", { className: "grid" + (arranging === s.id ? " arranging" : "") }, s.items.map(i => tile(i, s, false)));
+    if (s.placeholder) { const ph = el("div", { className: "placeholder" }); ph.innerHTML = "<b>＋ " + s.placeholder.t + "</b><span>" + s.placeholder.s + "</span>"; grid.append(ph); }
+    panels.insertBefore(el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [el("div", { className: "intro-row" }, [el("p", { className: "intro", textContent: s.intro || "" }), ...arrangeBar(s)]), grid]), results);
+  });
+}
+function rebuild() { build(); show(current); }
+function moveTile(s, href, d) {
+  const i = s.items.findIndex(x => x.href === href), j = i + d; if (i < 0 || j < 0 || j >= s.items.length) return;
+  [s.items[i], s.items[j]] = [s.items[j], s.items[i]]; EDIT.o[s.id] = s.items.map(x => x.href); rebuild();
+  const btn = document.querySelectorAll("#p-" + s.id + " .mover")[j]; if (btn) btn.querySelectorAll("button")[d < 0 ? 0 : 1].focus();
+}
+function startArrange(id) { orderBefore = JSON.stringify(EDIT.o); clearSearch(false); arranging = id; rebuild(); }
+function alphaArrange(s) {
+  if (!confirm("Die eigene Reihenfolge in „" + s.title + "“ löschen und wieder alphabetisch sortieren?")) return;
+  delete EDIT.o[s.id]; applyEdits(); rebuild();
+}
+async function finishArrange() {
+  const after = JSON.stringify(EDIT.o); arranging = null; rebuild(); if (after === orderBefore) return;
+  const keep = JSON.parse(after); EDIT.o = JSON.parse(orderBefore);
+  await commit(() => { EDIT.o = keep; }, "Reihenfolge gespeichert.");
+}
+function cancelArrange() { if (!arranging) return; EDIT.o = JSON.parse(orderBefore || "{}"); arranging = null; applyEdits(); build(); }
+async function commit(change, okMsg) {
+  const before = JSON.stringify(EDIT); change(); applyEdits(); rebuild();
+  try { await saveEdits(); toast(okMsg); return true; }
+  catch (e) { EDIT = JSON.parse(before); applyEdits(); rebuild(); toast("Nicht gespeichert: " + e.message); return false; }
+}
+const editor = $("editor"); let editHref = "";
+const EMOJI = ["✉️", "💼", "🎄", "🐉", "🖼", "🌱", "⚙️", "⏳", "📖", "🎧", "🛰️", "🥊", "🥋", "⭐", "🎙️", "📝", "🖋️", "💡", "🪧", "⏱️", "🎰", "📱", "🎟", "🚀", "🔐", "🧩", "📚", "🏗️", "🔧", "🎭"];
+EMOJI.forEach(x => $("edEmo").append(el("button", { type: "button", textContent: x, title: x, onclick: () => { $("edIcon").value = x; } })));
+function openEditor(href) {
+  const it = SECTIONS.flatMap(s => s.items).find(x => x.href === href); if (!it) return;
+  const inf = splitInfo(it.info); editHref = href;
+  $("edName").value = it.title; $("edDesc").value = inf.d;
+  ["edTag1", "edTag2", "edTag3"].forEach((id, n) => $(id).value = inf.g[n] || "");
+  $("edIcon").value = it.iconImg ? "" : (it.icon || ""); $("edIcon").placeholder = it.iconImg ? "Bild" : "";
+  $("edMsg").textContent = ""; $("edSave").disabled = false; $("edReset").hidden = !EDIT.t[href];
+  if (editor.showModal) editor.showModal(); else editor.setAttribute("open", "");
+  setTimeout(() => $("edName").focus(), 30);
+}
+function closeEditor() { if (editor.close) editor.close(); else editor.removeAttribute("open"); }
+$("edCancel").onclick = closeEditor;
+$("edSave").onclick = async () => {
+  const o = ORIG.get(editHref), oi = splitInfo(o.info), name = $("edName").value.trim(), desc = $("edDesc").value.trim(), icon = $("edIcon").value.trim();
+  const tags = ["edTag1", "edTag2", "edTag3"].map(id => $(id).value.trim().replace(/[|·]/g, "/")).filter(Boolean);
+  const extra = oi.g.slice(3);
+  if (!name) { $("edMsg").textContent = "Bitte einen Namen eingeben."; return; }
+  const e = {}; if (name !== o.title) e.n = name; if (desc && desc !== oi.d) e.d = desc;
+  const g = [...tags, ...extra].join("|"); if (g !== oi.g.join("|")) e.g = g;
+  if (icon && icon !== (o.iconImg ? "" : o.icon)) e.b = icon;
+  $("edSave").disabled = true; $("edMsg").textContent = "Speichere …";
+  const ok = await commit(() => { if (Object.keys(e).length) EDIT.t[editHref] = e; else delete EDIT.t[editHref]; }, "Gespeichert – gilt auf allen deinen Geräten.");
+  if (ok) closeEditor(); else { $("edSave").disabled = false; $("edMsg").textContent = "Speichern hat nicht geklappt. Ist das Gerät entsperrt und online, und ist das Google-Script aktualisiert?"; }
+};
+$("edReset").onclick = async () => {
+  if (!confirm("Diese Kachel wirklich auf das Original zurücksetzen? Name, Beschreibung, Schildchen und Symbol gehen dabei verloren.")) return;
+  $("edSave").disabled = true; $("edMsg").textContent = "Setze zurück …";
+  if (await commit(() => { delete EDIT.t[editHref]; }, "Kachel ist wieder im Originalzustand.")) closeEditor(); else $("edSave").disabled = false;
+};
 
 const results = el("section", { className: "panel", id: "p-search", hidden: true });
 panels.append(results);
+build();
+/* Fach-Schildchen oben */
+SECTIONS.filter(s => s.dot).forEach(s => { const b = el("button", { type: "button", className: "subj", onclick: () => { clearSearch(false); show(s.id); document.querySelector(".tabbar").scrollIntoView({ behavior: "smooth" }); } }, [el("i"), s.title]); b.style.setProperty("--c", s.dot); $("subjects").append(b); });
+
 let current = SECTIONS[0].id;
 function show(id) {
   if (!SECTIONS.some(s => s.id === id)) id = SECTIONS[0].id;
@@ -229,6 +407,7 @@ function show(id) {
 function clearSearch(redraw = true) { q.value = ""; qClear.hidden = true; if (redraw) show(current); }
 qClear.addEventListener("click", () => { clearSearch(); q.focus(); });
 q.addEventListener("input", () => {
+  if (arranging) cancelArrange();
   const raw = q.value.trim(), t = raw.toLowerCase();
   qClear.hidden = !raw;
   if (!t) { show(current); return; }
@@ -239,7 +418,7 @@ q.addEventListener("input", () => {
   const curSec = SECTIONS.find(s => s.id === current) || SECTIONS[0];
   results.replaceChildren(
     el("div", { className: "intro-row" }, [el("p", { className: "intro", textContent: hits.length + " Treffer für „" + raw + "“" }), el("button", { type: "button", className: "search-back", textContent: "✕ Suche schließen · zurück zu „" + curSec.title + "“", onclick: () => clearSearch() })]),
-    hits.length ? el("div", { className: "grid" }, hits.map(([i, s]) => card(i, s, true))) : el("p", { className: "empty", textContent: "Nichts gefunden. Anderes Stichwort probieren?" })
+    hits.length ? el("div", { className: "grid" }, hits.map(([i, s]) => tile(i, s, true))) : el("p", { className: "empty", textContent: "Nichts gefunden. Anderes Stichwort probieren?" })
   );
   results.hidden = false;
 });
@@ -247,6 +426,7 @@ q.addEventListener("keydown", e => { if (e.key === "Escape" && q.value) { e.prev
 /* alte Reiter-Adressen (#escape, #grammatik …) weiter unterstützen */
 const OLD = { grammatik: "englisch", sonstiges: "werkzeuge" };
 const h0 = location.hash.slice(1); show(OLD[h0] || h0);
+loadEdits();
 }
 </script>
 <script src="/timer-widget.js?v=20261202-2" defer></script>
