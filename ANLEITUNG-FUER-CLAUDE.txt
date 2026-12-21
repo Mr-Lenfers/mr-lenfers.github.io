@@ -129,3 +129,9 @@ Vor jedem Löschen (Namen, Klassen, Karten, Tickets …) eine kurze Bestätigung
 
 ## Datenschutz
 Keine echten Nachnamen oder Noten von Lernenden in die Seiten schreiben – die Seiten sind öffentlich.
+
+## Stand Update 1.2 (21.12.2026) – bei Herrn Lenfers übernommen: Bausteine 1, 2, 4, 5 (Design bleibt hell, KEIN Baustein 3)
+- Missionen der Academy stehen in `academy/missionen.js` (nicht mehr in academy/index.html). Neue Seiten für Lernende dort eintragen.
+- Klassen-Academies in `academy/klassen.js` (GI26 = Englisch, TT26 = Deutsch). Neue Deutsch-Seiten für Lernende auch bei TT26 eintragen.
+- Startseite: Reiter „Meine Academies“; Kacheln per Stift bearbeitbar (Speicherung im Script unter lw-kacheln-1…8).
+- `warp-in.js`: WARP = false und HYPER = false lassen (ruhiger Look).
