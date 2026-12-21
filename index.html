@@ -127,6 +127,7 @@ footer button{border:0;background:none;color:var(--mut);font-weight:600;padding:
   <span>Lernenden-Adresse: <b>mr-lenfers.github.io/academy</b> · <button type="button" onclick="window.LWGate&&LWGate.lock()">Dieses Gerät sperren</button></span>
 </div></footer>
 
+<script src="/academy/klassen.js?v=1"></script>
 <script>
 {
 /* ======================================================================
@@ -172,7 +173,13 @@ const SECTIONS = [
     placeholder: { t: "Platz für Deutsch-Seiten", s: "Sag Claude z. B.: <code>Bau mir eine Übungsseite zur Kommasetzung für …</code>" } },
   { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.hired, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
   { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht. Start-Passwort der Lehrkraft-Ansicht: lehrer.", items: [P.hired, P.carol, P.wyim, P.doom, P.dragon, P.dragon2] },
-  { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib, P.academy] },
+  { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib] },
+  { id: "academies", title: "Meine Academies", intro: "Die Academy für Lernende – für alle oder pro Klasse mit eigenem Link, eigenen Missionen und dem Fortschritt der Lernenden.", items: [
+    P.academy,
+    { icon: "📊", title: "Alle Klassen im Überblick", info: "Links & QR-Codes aller Klassen-Academies · Missionen per Auswahlmenü hinzufügen oder mit ✕ herausnehmen · Lernende melden sich mit Vornamen an · wer hat was wie lange gemacht", href: "/academy-klassen/" },
+    /* Pro Klasse eine Kachel – kommt automatisch aus /academy/klassen.js */
+    ...Object.entries(window.ACA_KLASSEN || {}).map(([code, k]) => ({ icon: "🎓", title: "Academy " + k.name, info: (k.stufe || "") + " · eigener Link & QR-Code · Missionen auswählen · Fortschritt der Lernenden", href: "/academy-klassen/#" + code, link: { t: "📱 QR-Code für den Beamer zeigen", href: "/academy-klassen/#" + code + ":qr" } })),
+  ]},
 ];
 
 /* ---------- Darstellung (muss nicht angepasst werden) ---------- */
