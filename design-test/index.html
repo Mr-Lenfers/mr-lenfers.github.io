@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/lib/lw-gate.js?v=2" data-mode="all"></script><script src="/warp-in.js?v=6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vorschau Sternkarte – Herrn Lenfers’ Lerngalaxie</title>
+<meta name="theme-color" content="#fbfbf8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%2314304a%22/%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2214%22 ry=%225%22 fill=%22none%22 stroke=%22%2314304a%22 stroke-width=%222%22 transform=%22rotate(-24 16 16)%22/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* DESIGN-VORSCHAU „Sternkarte“ – Testseite, die echte Startseite liegt in /index.html.
+   Schriften (National Park, Instrument Sans; beide SIL OFL) liegen in ./schrift/ – nichts wird extern geladen.
+   Strich-Symbole: Lucide (ISC-Lizenz), direkt eingebettet. Farben zentral hier in :root. */
+@font-face{font-family:"National Park";src:url(schrift/national-park.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(schrift/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;
+  --paper:#fbfbf8;--white:#fff;--sky:#edf3f7;--ink:#14304a;--mut:#51657a;--line:#d3dce3;--line2:#9fb2c1;--mark:#c2185b;
+  --meine:#14304a;--deutsch:#b3323f;--englisch:#1f5fae;--escape:#6b4a9e;--werkzeuge:#8a6400;--academies:#17775c;
+  --c:var(--ink);
+  --head:"National Park","Segoe UI",sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--englisch);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3.5vw,18px)}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.preview{background:var(--ink);color:#fff;font-size:14.5px}
+.preview .wrap{display:flex;flex-wrap:wrap;gap:2px 18px;padding-top:8px;padding-bottom:8px}
+.preview a{margin-left:auto;font-weight:600;text-underline-offset:3px}
+
+/* Kopf mit Karte */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:12px 48px;align-items:center;padding-top:16px;padding-bottom:20px}
+h1{font:700 clamp(40px,5.4vw,70px)/1 var(--head);letter-spacing:-.022em;margin:0 0 18px;text-wrap:balance}
+.sub{margin:0 0 28px;font-size:18px;color:var(--mut);max-width:31em}
+.search{position:relative;display:block;max-width:440px}
+.search input{width:100%;font:16px var(--body);color:var(--ink);background:var(--white);border:1.5px solid var(--line2);border-radius:4px;min-height:50px;padding:10px 46px}
+.search input::placeholder{color:var(--mut)}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:3px solid var(--englisch);outline-offset:1px;border-color:var(--englisch)}
+.search>.i{position:absolute;left:14px;top:15px;pointer-events:none;color:var(--mut)}
+.q-clear{position:absolute;right:5px;top:5px;width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--mut)}
+.academy{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-weight:600;text-decoration-thickness:1px;text-underline-offset:5px}
+.academy:hover{color:var(--academies)}
+
+/* Sternkarte */
+.chart{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.chart text{font-family:var(--head);fill:var(--mut)}
+.disc{fill:var(--sky);stroke:var(--ink);stroke-width:1.5}
+.rim{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.orbit{fill:none;stroke:var(--line2);stroke-width:1;opacity:.65}
+.eclip{fill:none;stroke:var(--mark);stroke-width:1;stroke-dasharray:2 6;opacity:.6}
+.tick{stroke:var(--ink);stroke-width:1}
+.month{font-size:16px;font-weight:500;text-anchor:middle}
+.dust{fill:var(--line2)}
+.today path{fill:var(--mark)}.chart .today text{fill:var(--mark);font-size:15px;font-weight:600;text-anchor:middle}
+.chart .here{font-size:16px;font-weight:600;fill:var(--ink)}
+.course{fill:none;stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round}
+.con{cursor:pointer;color:var(--k)}
+.con .hit{fill:transparent}
+.con .edge{stroke:currentColor;stroke-width:1.4;opacity:.42;transition:opacity .2s,stroke-width .2s}
+.con .star{fill:currentColor}
+.con .minor{fill:var(--sky);stroke:currentColor;stroke-width:1.4}
+.con .open{fill:var(--sky);stroke:currentColor;stroke-width:1.6;stroke-dasharray:2.6 2.6}
+.chart .con .name{fill:currentColor;font-size:22px;font-weight:700;text-anchor:middle}
+.chart .con .aka{font-size:15.5px;font-weight:500;text-anchor:middle}
+.con:hover .edge{opacity:.8}
+.con.on .edge{opacity:1;stroke-width:2.4}
+.con.on .star{stroke:#fff;stroke-width:1.5}
+.searching .con{opacity:.28}.searching .con.hits{opacity:1}
+.searching .star{opacity:.3}.searching .star.hit{opacity:1;stroke:var(--mark);stroke-width:3}
+.searching .course{opacity:0}
+.tip rect{fill:var(--ink)}.chart .tip text{fill:#fff;font:600 17px var(--body);text-anchor:middle}
+.tip{pointer-events:none}
+
+/* Reiter */
+.tabbar{position:sticky;top:0;z-index:5;background:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;margin:0 -14px}
+.tabs button{display:flex;align-items:center;gap:8px;border:0;border-bottom:3px solid transparent;background:none;padding:11px 14px 9px;min-height:50px;font:600 17px var(--head);color:var(--mut);white-space:nowrap}
+.tabs button:hover{color:var(--k)}
+.tabs button[aria-selected=true]{color:var(--k);border-bottom-color:var(--k)}
+.tabs .n{font:500 14px var(--body);opacity:.85}
+.pl{width:26px;height:26px;flex:none;color:var(--k);overflow:visible}
+.pl .orb{transform-origin:12px 12px;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+button:hover>.pl .orb,.card:hover .pl .orb{transform:rotate(180deg)}
+
+/* Kacheln: Planquadrate */
+#panels{padding-top:30px;padding-bottom:64px}
+.intro-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin:0 0 22px}
+.intro-row h2{font:700 30px/1.15 var(--head);letter-spacing:-.01em;margin:0 0 5px}
+.intro-row h2 span{color:var(--k)}
+.intro{margin:0;color:var(--mut);max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding:1px 0 0 1px}
+.card,.placeholder{margin:-1px 0 0 -1px;border:1px solid var(--line);padding:22px 22px 18px}
+.card{position:relative;display:flex;flex-direction:column;gap:11px;background:var(--white);transition:border-color .15s}
+.card:hover,.card:focus-within{border-color:var(--k);z-index:1}
+.card:has(.card-link:focus-visible){outline:3px solid var(--k);outline-offset:-3px}
+.card-link{text-decoration:none}.card-link:focus-visible{outline:none}
+.card-link::before{content:"";position:absolute;inset:0;z-index:1}
+.card:hover .card-link{color:var(--k)}
+.ico{color:var(--k);line-height:0}.ico .i{width:34px;height:34px;stroke-width:1.4}
+.card h3{margin:0;font:650 20px/1.22 var(--head)}
+.desc{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:13px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 7px}
+.tags span.own{border-color:var(--ink);font-weight:600}.tags span.ki{border-color:var(--academies);color:var(--academies);font-weight:600}
+.pair{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--k);text-underline-offset:4px;padding:3px 0}
+.homes{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut)}
+.homes span{display:inline-flex;align-items:center;gap:5px}.homes .pl{width:21px;height:21px}
+.placeholder{display:flex;flex-direction:column;justify-content:center;gap:7px;border-style:dashed;border-color:var(--line2);color:var(--mut);font-size:15px}
+.placeholder b{font:650 20px/1.22 var(--head);color:var(--ink)}
+.placeholder code{font:inherit;font-weight:600;color:var(--ink)}
+.empty{max-width:34em;color:var(--mut);font-size:17px}
+
+/* Kacheln bearbeiten */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 14px;border:1.5px solid var(--line2);border-radius:4px;background:var(--white);font-size:15px;font-weight:600}
+.btn:hover{border-color:var(--ink)}.btn.full{background:var(--ink);border-color:var(--ink);color:#fff}
+.arr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pen{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:var(--mut)}
+.pen .i{width:18px;height:18px}.pen:hover{background:var(--sky);color:var(--k)}
+.arranging .card-link{pointer-events:none}.arranging .pair,.arranging .placeholder{display:none}.arranging .card{border-style:dashed;border-color:var(--line2)}
+.mover{position:relative;z-index:3;display:flex;gap:6px;margin-top:auto}.mover .btn:disabled{opacity:.35;cursor:default}
+#editor{width:min(600px,94vw);max-height:92vh;padding:0;border:1.5px solid var(--ink);border-radius:6px;background:var(--white);color:var(--ink)}
+#editor::backdrop{background:rgba(20,48,74,.45)}
+.ed{display:flex;flex-direction:column;gap:14px;padding:24px}
+.ed h3{margin:0;font:700 25px var(--head)}
+.ed label,.ed-sym{display:flex;flex-direction:column;gap:5px;font-size:14.5px;font-weight:600}
+.ed input,.ed textarea{font:16px var(--body);color:var(--ink);background:var(--white);border:1.5px solid var(--line2);border-radius:4px;padding:9px 11px;resize:vertical}
+.ed-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ed-emo{display:flex;flex-wrap:wrap;gap:4px}
+.ed-emo button{width:42px;height:42px;display:grid;place-items:center;border:1.5px solid transparent;border-radius:4px;background:none}
+.ed-emo button:hover{background:var(--sky)}.ed-emo button[aria-pressed=true]{border-color:var(--ink);background:var(--sky)}
+.ed-msg{margin:0;font-size:14.5px;color:var(--mut)}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px}.ed-actions #edReset{margin-right:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;width:max-content;max-width:92vw;padding:11px 18px;border-radius:4px;background:var(--ink);color:#fff}
+
+footer{border-top:1.5px solid var(--ink);color:var(--mut);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-top:20px;padding-bottom:34px}
+footer button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:26px}.chart{max-width:540px;margin:0 auto}}
+@media(max-width:640px){.tabbar{position:static}.tabs button{padding:9px 14px 7px;min-height:46px}.preview a{margin-left:0}.ed-row{grid-template-columns:1fr}.sub{margin-bottom:22px}
+  .chart .con .name{font-size:27px}.month,.chart .here{font-size:20px}.chart .con .aka{display:none}.chart .today text{font-size:19px}.dust{opacity:.6}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="preview"><div class="wrap"><span><b>Design-Vorschau „Sternkarte“.</b> Änderungen an Kacheln werden hier nicht gespeichert.</span><a href="/">Zur echten Startseite</a></div></div>
+
+<header class="wrap hero">
+  <div>
+    <h1>Herrn Lenfers’ Lerngalaxie</h1>
+    <p class="sub">Übungsseiten, Escape Rooms und Werkzeuge für Deutsch und Englisch. Alles in Reichweite, ganz ohne Raumanzug.</p>
+    <label class="search"><input type="search" id="q" placeholder="Suchen, z. B. Simple Past oder Timer" aria-label="Suchen" autocomplete="off"><svg class="i" data-i="search"></svg><button type="button" class="q-clear" id="qClear" aria-label="Suche löschen" hidden><svg class="i" data-i="x"></svg></button></label>
+    <a class="academy" href="/academy/"><svg class="i" data-i="rocket"></svg>Zur Academy für Lernende</a>
+  </div>
+  <svg class="chart" id="chart" viewBox="0 0 760 760" aria-hidden="true"></svg>
+</header>
+
+<div class="tabbar" id="tabbar"><div class="wrap"><div class="tabs" role="tablist" aria-label="Bereiche" id="tabs"></div></div></div>
+<main class="wrap" id="panels"></main>
+
+<dialog id="editor" aria-labelledby="edTitle"><form class="ed" onsubmit="return false">
+  <h3 id="edTitle">Kachel bearbeiten</h3>
+  <label>Name<input id="edName" maxlength="70" autocomplete="off"></label>
+  <label>Beschreibung<textarea id="edDesc" rows="3" maxlength="220"></textarea></label>
+  <div class="ed-row"><label>Schildchen 1<input id="edTag1" maxlength="32" autocomplete="off"></label><label>Schildchen 2<input id="edTag2" maxlength="32" autocomplete="off"></label><label>Schildchen 3<input id="edTag3" maxlength="32" autocomplete="off"></label></div>
+  <div class="ed-sym">Symbol<div class="ed-emo" id="edEmo" role="group" aria-label="Symbol auswählen"></div></div>
+  <p id="edMsg" class="ed-msg" role="status"></p>
+  <div class="ed-actions"><button type="button" id="edReset" class="btn">Original wiederherstellen</button><button type="button" id="edCancel" class="btn">Abbrechen</button><button type="button" id="edSave" class="btn full">Ausprobieren</button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<footer><div class="wrap">
+  <span>Karte nicht maßstabsgetreu. Pluto zählt hier noch als Planet.</span>
+  <span>Für Lernende: <b>mr-lenfers.github.io/academy</b></span>
+  <button type="button" onclick="window.LWGate&&LWGate.lock()">Dieses Gerät sperren</button>
+</div></footer>
+
+<script src="/academy/klassen.js?v=1"></script>
+<script src="/lib/tools-config.js"></script>
+<script>
+{
+/* INHALT – unverändert von der echten Startseite übernommen (Stand 21.12.2026). */
+const PAGES = {
+  comm:      { icon: "✉️", own: true, title: "Communication Training Centre", info: "Übungsseite: E-Mails, persönliche Briefe, Bewerbungen und Telefonate · Englisch · Klasse 11 · drei Stufen · Spickzettel", href: "/communication-training/" },
+  schreib:   { icon: "🖋️", title: "Schreibwerkstatt", info: "KI-Feedback zu Texten von Lernenden – getippt oder handschriftlich (Foto), mit Ampel-Kriterien, Fehlern und nächsten Schritten · alle Fächer · Lehrkraft-Ansicht mit Notenvorschlag · mit KI-Feedback", href: "/schreibwerkstatt/#lehrer" },
+  statement: { icon: "🪧", title: "Statement-Wand", info: "Mini-Präsentation für den Beamer: Statements, Meinungslinie, Zwei Seiten, Vier Ecken – Lernende positionieren sich im Raum · Beamer · Diskussion", href: "/statement-wand/" },
+  ab:        { icon: "📝", title: "Arbeitsblatt-Werkstatt", info: "Arbeitsblätter zusammenklicken – Claude baut daraus Word/PDF mit Lösung, Tafelbild oder Erwartungshorizont · alle Fächer · Differenzierung", href: "/arbeitsblatt-werkstatt/" },
+  ideen:     { icon: "💡", iconImg: "/ideen-board/ideen-icon.png", title: "Ideen-Board", info: "Pinnwand wie Padlet & TaskCards – Lernende pinnen live per QR-Code mit · Spalten · Mindmap · Bilder & Links", href: "/ideen-board/" },
+  listen:    { icon: "🎧", title: "Listening Studio", info: "Hörverstehen finden oder erstellen – echte Aufnahmen oder eigener KI-Hörtext, mit fertigem Arbeitsblatt · A1–C2 · Lösung & Notenschlüssel · MP3", href: "/hoerverstehen/" },
+  academy:   { icon: "🚀", title: "Lerngalaxie Academy (für Lernende)", info: "Die Seite für deine Lernenden – nur freigegebene Inhalte, keine Lehrkraft-Werkzeuge · Link: mr-lenfers.github.io/academy", href: "/academy/", link: { t: "QR-Code für den Beamer zeigen", href: "/academy/#qr" } },
+  qr:        { icon: "📱", title: "QR-Code-Generator", info: "QR-Codes für Links, Texte, WLAN oder E-Mail – groß am Beamer, als Bild oder Druckblatt · kostenlos · Codes laufen nie ab", href: "/qr-code/" },
+  timer:     { icon: "⏱️", title: "Timer", info: "Großer Beamer-Timer: Countdown, Stoppuhr und Abläufe wie Think-Pair-Share · Vollbild · auch als Mini-Timer", href: "/timer/" },
+  automat:   { icon: "🎰", title: "Der Freiwilligen-Automat", info: "Zufallsauswahl und Gruppen-Generator für die Klasse · Klassen anlegen · Joker · Rollen", href: "/randomizer/" },
+  exit:      { icon: "🎟", title: "Exit Ticket", info: "Stundenabschluss per QR-Code: Selbsteinschätzung, Quizfrage, offene Fragen · Live-Auswertung", href: "/exit-ticket/" },
+  talk:      { icon: "🎙️", title: "Talk Roulette", info: "Sprechtraining: Themen-Roulette mit Vorbereitungs- und Sprechzeit · Speaking · Beamer", href: "/talk-roulette/" },
+  fighters:  { icon: "🥊", title: "Word Fighters", info: "Vokabel-Duell für zwei Personen oder Teams an einem iPad · eigene Wortlisten · Vokabeln", href: "/vokabel-duell/" },
+  voyager:   { icon: "🛰️", title: "Vocab Voyager", info: "Vokabeln allein üben wie in einer Sprach-App – mit Wiederholung nach Lernstand und Vokabeltest · 17 Wortpakete · eigene Listen", href: "/academy/vokabeln/?lg" },
+  dojo:      { icon: "🥋", title: "Operator Dojo", info: "Abi-Operatoren trainieren: Lernkarten, Anforderungsbereiche, Fehler finden · Oberstufe", href: "/operatoren-dojo/" },
+  peer:      { icon: "⭐", title: "Two Stars and a Wish", info: "Peer-Feedback: zwei Stärken und ein Wunsch zu Texten oder Präsentationen · Feedback", href: "/peer-feedback/" },
+  eng:       { icon: "⚙️", title: "Engineering Grammar Lab", info: "Alle Zeiten und Strukturen mit Technik-Themen · Spickzettel & Live-Quiz · Berufskolleg", href: "/engineering-lab/" },
+  tense:     { icon: "⏳", title: "Tense Quest", info: "Alle Zeiten bis Klasse 10 – einzeln, als Paare und gemischt · Spickzettel & Live-Quiz · Klasse 10", href: "/tense-quest/" },
+  past:      { icon: "📖", title: "Simple Past Quest", info: "Simple Past: regelmäßig, unregelmäßig, Verneinung und Fragen · Spickzettel & Live-Quiz · Klasse 9/10", href: "/simple-past-quest/" },
+  hired:     { icon: "💼", own: true, title: "HIRED! – The Interview Escape", info: "Escape Room zu Getting a Job – Job Interview Preparation: Stellenanzeige, Anschreiben, Small Talk, Stärken, STAR-Methode · Englisch · Klasse 11 · 45 Minuten · Teams & Live-Ranking", href: "/job-interview-escape/" },
+  carol:     { icon: "🎄", title: "The Christmas Carol Quest", info: "Weihnachtlicher Escape Room rund um Scrooge: Rätsel lösen, Codes knacken, im Team gegen die Zeit · Englisch · ab B1 · 60 Minuten", href: "/christmas-carol/" },
+  wyim:      { icon: "🖼", title: "What’s Yours Is Mine", info: "Escape Room zur Textanalyse (Guardian-Artikel über Kunst und Instagram) · Leistungskurs · 60–90 Minuten · mit KI-Feedback", href: "/whats-yours-is-mine/" },
+  doom:      { icon: "🌱", title: "Doom Loop", info: "Escape Room zur Sachtextanalyse (Klima-Fatalismus) · Oberstufe · 60–90 Minuten · mit KI-Feedback", href: "/doom-loop/" },
+  dragon:    { icon: "🐉", title: "Slay the Dragon", info: "Escape Room zur Kurzgeschichte „The Dragon“: zusammenfassen und charakterisieren · Klasse 11 · 60 Minuten · mit KI-Feedback", href: "/slay-the-dragon/", link: { t: "Schritt 2: Slay the Dragon Part 2", href: "/short-story-lab/" } },
+  dragon2:   { icon: "🐉", title: "Slay the Dragon Part 2", info: "Lernpfad zur Textanalyse von „The Dragon“ für zwei Doppelstunden · Klasse 11 (B2) · Checkpoints · mit KI-Feedback", href: "/short-story-lab/", link: { t: "Schritt 1: Slay the Dragon", href: "/slay-the-dragon/" } },
+};
+const P = PAGES;
+const SECTIONS = [
+  { id: "meine", title: "Meine Seiten", intro: "Deine selbst gebauten Seiten. Neue Übungsseiten und Escape Rooms landen hier.", items: [P.comm, P.hired],
+    placeholder: { t: "Nächste eigene Seite", s: "Sag Claude z. B.: <code>Bau mir einen Escape Room zu …</code>" } },
+  { id: "deutsch", title: "Deutsch", dot: "#b4473c", intro: "Für Deutsch/Kommunikation: Texte schreiben und überarbeiten, Positionen beziehen, Ideen sammeln.", items: [P.schreib, P.statement, P.ab, P.ideen],
+    placeholder: { t: "Platz für Deutsch-Seiten", s: "Sag Claude z. B.: <code>Bau mir eine Übungsseite zur Kommasetzung für …</code>" } },
+  { id: "englisch", title: "Englisch", dot: "#2c5ea8", intro: "Für den Englischunterricht: Grammatik üben, sprechen, hören, Vokabeln festigen.", items: [P.comm, P.hired, P.eng, P.tense, P.past, P.talk, P.listen, P.voyager, P.fighters, P.dojo, P.peer] },
+  { id: "escape", title: "Escape Rooms", intro: "Spielbare Escape Rooms (Englisch) mit Teams, Live-Ranking und Lehrkraft-Ansicht.", items: [P.hired, P.carol, P.wyim, P.doom, P.dragon, P.dragon2] },
+  { id: "werkzeuge", title: "Werkzeuge", intro: "Für jede Stunde, in jedem Fach: Timer, Zufallsauswahl, Pinnwand, QR-Codes und mehr.", items: [P.timer, P.automat, P.ideen, P.qr, P.statement, P.exit, P.ab, P.schreib] },
+  { id: "academies", title: "Meine Academies", intro: "Die Academy für Lernende – für alle oder pro Klasse mit eigenem Link, eigenen Missionen und dem Fortschritt der Lernenden.", items: [
+    P.academy,
+    { icon: "📊", title: "Alle Klassen im Überblick", info: "Links & QR-Codes aller Klassen-Academies · Missionen per Auswahlmenü hinzufügen oder mit ✕ herausnehmen · Lernende melden sich mit Vornamen an · wer hat was wie lange gemacht", href: "/academy-klassen/" },
+    /* Pro Klasse eine Kachel – kommt automatisch aus /academy/klassen.js */
+    ...Object.entries(window.ACA_KLASSEN || {}).map(([code, k]) => ({ icon: "🎓", title: "Academy " + k.name, info: (k.stufe || "") + " · eigener Link & QR-Code · Missionen auswählen · Fortschritt der Lernenden", href: "/academy-klassen/#" + code, link: { t: "📱 QR-Code für den Beamer zeigen", href: "/academy-klassen/#" + code + ":qr" } })),
+  ]},
+];
+
+/* ---------- Strich-Symbole (Lucide) ----------
+   Der Katalog oben behält seine Emojis; hier wird jedes in ein Strich-Symbol übersetzt.
+   So bleiben bereits gespeicherte Kachel-Änderungen gültig. Unbekanntes Emoji → Umlaufbahn-Symbol. */
+const SHAPES = {"arrow-left": "<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" />", "book-open": "<path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "briefcase-business": "<path d=\"M12 12h.01\" /><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /><path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />", "cog": "<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />", "construction": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /><path d=\"M17 14v7\" /><path d=\"M7 14v7\" /><path d=\"M17 3v3\" /><path d=\"M7 3v3\" /><path d=\"M10 14 2.3 6.3\" /><path d=\"m14 6 7.7 7.7\" /><path d=\"m8 6 8 8\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /><path d=\"M6 18h.01\" /><path d=\"M10 14h.01\" /><path d=\"M15 6h.01\" /><path d=\"M18 9h.01\" />", "drama": "<path d=\"M10 11h.01\" /><path d=\"M14 6h.01\" /><path d=\"M18 6h.01\" /><path d=\"M6.5 13.1h.01\" /><path d=\"M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3\" /><path d=\"M17.4 9.9c-.8.8-2 .8-2.8 0\" /><path d=\"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7\" /><path d=\"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /><path d=\"M22 10v6\" /><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "hand-fist": "<path d=\"M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0\" /><path d=\"M13.888 9.662A2 2 0 0 0 17 8V5a2 2 0 1 0-4 0\" /><path d=\"M9 5a2 2 0 1 0-4 0v5\" /><path d=\"M9 7V4a2 2 0 1 1 4 0v3.268\" />", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" />", "hourglass": "<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "library": "<path d=\"m16 6 4 14\" /><path d=\"M12 6v14\" /><path d=\"M8 8v12\" /><path d=\"M4 4v16\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /><path d=\"M9 18h6\" /><path d=\"M10 22h4\" />", "lock-keyhole": "<circle cx=\"12\" cy=\"16\" r=\"1\" /><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /><path d=\"M7 10V7a5 5 0 0 1 10 0v3\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "mic": "<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />", "notepad-text": "<path d=\"M8 2v4\" /><path d=\"M12 2v4\" /><path d=\"M16 2v4\" /><rect width=\"16\" height=\"18\" x=\"4\" y=\"4\" rx=\"2\" /><path d=\"M8 10h6\" /><path d=\"M8 14h8\" /><path d=\"M8 18h5\" />", "orbit": "<path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\" /><path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /><circle cx=\"19\" cy=\"5\" r=\"2\" /><circle cx=\"5\" cy=\"19\" r=\"2\" />", "pen-line": "<path d=\"M13 21h8\" /><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "qr-code": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /><path d=\"M21 21v.01\" /><path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /><path d=\"M3 12h.01\" /><path d=\"M12 3h.01\" /><path d=\"M12 16v.01\" /><path d=\"M16 12h1\" /><path d=\"M21 12v.01\" /><path d=\"M12 21v-1\" />", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />", "satellite": "<path d=\"m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5\" /><path d=\"M16.5 7.5 19 5\" /><path d=\"m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5\" /><path d=\"M9 21a6 6 0 0 0-6-6\" /><path d=\"M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "signpost": "<path d=\"M12 13v8\" /><path d=\"M12 3v3\" /><path d=\"M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z\" />", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /><path d=\"M5 21h14\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "sword": "<path d=\"m11 19-6-6\" /><path d=\"m5 21-2-2\" /><path d=\"m8 16-4 4\" /><path d=\"M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"6\" /><circle cx=\"12\" cy=\"12\" r=\"2\" />", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /><path d=\"M13 5v2\" /><path d=\"M13 17v2\" /><path d=\"M13 11v2\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />", "tree-pine": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z\" /><path d=\"M12 22v-3\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />"};
+const SYMBOL = {"✉": "mail", "💼": "briefcase-business", "🎄": "tree-pine", "🐉": "sword", "🖼": "image", "🌱": "sprout", "⚙": "cog", "⏳": "hourglass", "📖": "book-open", "🎧": "headphones", "🛰": "satellite", "🥊": "hand-fist", "🥋": "target", "⭐": "star", "🎙": "mic", "📝": "notepad-text", "🖋": "pen-line", "💡": "lightbulb", "🪧": "signpost", "⏱": "timer", "🎰": "dices", "📱": "qr-code", "🎟": "ticket", "🚀": "rocket", "🔐": "lock-keyhole", "🧩": "puzzle", "📚": "library", "🏗": "construction", "🔧": "wrench", "🎭": "drama", "📊": "chart-column", "🎓": "graduation-cap"};
+const key = e => (e || "").replace(/\uFE0F/g, "");
+const svgIcon = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (SHAPES[n] || SHAPES.orbit) + "</svg>";
+const symbolOf = e => svgIcon(SYMBOL[key(e)] || "orbit");
+document.querySelectorAll("svg[data-i]").forEach(s => { s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SHAPES[s.dataset.i]; });
+
+/* ---------- Sternbilder ----------
+   Jeder Reiter ist ein Sternbild, jede Seite darin ein Stern. Kommen Seiten dazu, wachsen neue Sterne auf den Linien.
+   at = Mitte auf der Karte, v = Eckpunkte, e = Linien, tilt = Neigung der Planetenringe */
+const SKY = {
+  meine:     { aka: "das Neuland", at: [374, 188], tilt: -24, v: [[-62, 18], [8, -34], [66, 12]], e: [[0, 1], [1, 2]], open: 2 },
+  englisch:  { aka: "die Teekanne", at: [505, 276], tilt: -24, v: [[50, -48], [12, -10], [92, -10], [0, 50], [104, 50], [-44, -6], [138, -4], [136, 32]], e: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [1, 5], [5, 3], [2, 6], [6, 7], [7, 4]] },
+  escape:    { aka: "der Schlüssel", at: [532, 482], tilt: 22, v: [[-84, 0], [-56, -30], [-28, 0], [-56, 30], [84, 0], [84, 32], [46, 0], [46, 26]], e: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 6], [6, 4], [4, 5], [6, 7]] },
+  academies: { aka: "der Doktorhut", at: [380, 556], tilt: 12, v: [[-72, 0], [0, -30], [72, 0], [0, 30], [72, 46]], e: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4]] },
+  werkzeuge: { aka: "der Hammer", at: [226, 474], tilt: -40, v: [[-22, -64], [44, -40], [32, -8], [-34, -32], [-62, -66], [-4, -20], [-42, 74]], e: [[0, 1], [1, 2], [2, 5], [5, 3], [3, 4], [4, 0], [5, 6]] },
+  deutsch:   { aka: "die Schreibfeder", at: [224, 276], tilt: 34, v: [[-58, 62], [58, -62], [-32, 32], [-20, -16], [22, 26]], e: [[0, 2], [2, 3], [3, 1], [1, 4], [4, 2], [2, 1]] },
+};
+const skyOf = id => SKY[id] || { aka: "", at: [380, 380], tilt: 0, v: [[0, 0]], e: [] };
+const col = id => "var(--" + (SKY[id] ? id : "ink") + ")";
+function planet(id) {
+  const t = skyOf(id).tilt, n = SECTIONS.findIndex(s => s.id === id);
+  const ring = '<g transform="rotate(' + t + ' 12 12)">';
+  return '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true" style="--k:' + col(id) + '"><g>' + ring +
+    '<ellipse cx="12" cy="12" rx="11" ry="3.7" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+    '</g></g><circle cx="12" cy="12" r="6.6" fill="currentColor"/><g>' + ring +
+    '<path d="M1 12a11 3.7 0 0 0 22 0" fill="none" stroke="var(--paper)" stroke-width="4"/><path d="M1 12a11 3.7 0 0 0 22 0" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+    '<circle class="orb" cx="' + (n % 2 ? 22.4 : 1.6) + '" cy="12" r="2" fill="currentColor"/></g></g></svg>';
+}
+
+const $ = id => document.getElementById(id);
+const tabs = $("tabs"), panels = $("panels"), q = $("q"), qClear = $("qClear"), chart = $("chart");
+const el = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); kids.forEach(k => e.append(k)); return e; };
+const html = (tag, cls, inner) => el(tag, { className: cls, innerHTML: inner });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byTitle = (a, b) => a.title.localeCompare(b.title, "de", { numeric: true, sensitivity: "base" });
+const homesOf = i => SECTIONS.filter(s => s.id !== "meine" && s.items.some(x => x.href === i.href));
+
+/* ---------- Karte zeichnen ---------- */
+function starsFor(sky, n) {
+  const v = sky.v.map(p => [...p]); let e = sky.e.map(x => [...x]);
+  const main = v.length - (sky.open != null ? 1 : 0);
+  while (v.length - (sky.open != null ? 1 : 0) < n) {
+    let best = 0, len = -1;
+    e.forEach(([a, b], k) => { const d = Math.hypot(v[a][0] - v[b][0], v[a][1] - v[b][1]); if (d > len) { len = d; best = k; } });
+    const [a, b] = e[best]; v.push([(v[a][0] + v[b][0]) / 2, (v[a][1] + v[b][1]) / 2]); e.splice(best, 1, [a, v.length - 1], [v.length - 1, b]);
+  }
+  const order = v.map((_, k) => k).filter(k => k !== sky.open);
+  return { v, e, order };
+}
+const C = 380, polar = (r, deg) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+function drawChart() {
+  let o = '<circle class="rim" cx="380" cy="380" r="344"/><circle class="disc" cx="380" cy="380" r="306"/>';
+  /* Rand: das Schuljahr, beginnt oben mit August */
+  const M = ["Aug", "Sep", "Okt", "Nov", "Dez", "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul"];
+  for (let k = 0; k < 120; k++) { const big = k % 10 === 0, [a, b] = polar(306, k * 3), [c, d] = polar(big ? 344 : 313, k * 3); o += '<path class="tick" d="M' + a.toFixed(1) + " " + b.toFixed(1) + "L" + c.toFixed(1) + " " + d.toFixed(1) + '"/>'; }
+  M.forEach((m, k) => { const g = k * 30 + 15; o += '<text class="month" transform="rotate(' + g + ' 380 380) translate(380 53)">' + m + "</text>"; });
+  const now = new Date(), days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), g = ((now.getMonth() + 5) % 12) * 30 + (now.getDate() - .5) / days * 30;
+  o += '<g class="today" transform="rotate(' + g + ' 380 380)"><path d="M380 38l-8 -13h16z"/><text x="380" y="18">heute</text></g>';
+  [92, 186, 268].forEach(r => o += '<circle class="orbit" cx="380" cy="380" r="' + r + '"/>');
+  o += '<circle class="eclip" cx="352" cy="398" r="232"/>';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 95; k++) { const [x, y] = polar(Math.sqrt(rnd()) * 296, rnd() * 360); o += '<circle class="dust" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.9 + rnd() * rnd() * 2.2).toFixed(1) + '"/>'; }
+  o += '<path class="course" id="course"/>';
+  SECTIONS.forEach(s => {
+    const k = skyOf(s.id), { v, e, order } = starsFor(k, s.items.length), [cx, cy] = k.at, low = Math.max(...v.map(p => p[1])), P2 = v.map(p => [p[0] + cx, p[1] + cy]);
+    const xs = P2.map(p => p[0]), ys = P2.map(p => p[1]), x0 = Math.min(...xs) - 16, y0 = Math.min(...ys) - 16;
+    const mid = s.id === "englisch" ? cx + 48 : cx;
+    o += '<g class="con" data-s="' + s.id + '" style="--k:' + col(s.id) + '"><rect class="hit" x="' + x0 + '" y="' + y0 + '" width="' + (Math.max(...xs) + 16 - x0) + '" height="' + (cy + low + 56 - y0) + '"/>' +
+      e.map(([a, b]) => '<path class="edge" d="M' + P2[a] + "L" + P2[b] + '"/>').join("") +
+      order.map((p, n) => { const it = s.items[n]; return it ? '<circle class="star" data-h="' + esc(it.href) + '" data-t="' + esc(it.title) + '" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="' + (n % 3 ? 5.6 : 7.4) + '"/>' : '<circle class="minor" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="3.2"/>'; }).join("") +
+      (k.open != null ? '<path class="edge" stroke-dasharray="3 5" d="M' + P2[k.open] + "L" + P2[0] + '"/><circle class="open" cx="' + P2[k.open][0] + '" cy="' + P2[k.open][1] + '" r="7"/>' : "") +
+      '<text class="name" x="' + mid + '" y="' + (cy + low + 33) + '">' + esc(s.title) + '</text><text class="aka" x="' + mid + '" y="' + (cy + low + 52) + '">' + esc(k.aka) + "</text></g>";
+  });
+  o += '<circle cx="380" cy="380" r="4.5" fill="var(--ink)"/><circle cx="380" cy="380" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text class="here" x="402" y="385">Du bist hier</text><g class="tip" id="tip"></g>';
+  chart.innerHTML = o; plotCourse();
+}
+function plotCourse() {
+  const s = SECTIONS.find(x => x.id === current); if (!s || !$("course")) return;
+  const ks = chart.querySelector('.con[data-s="' + s.id + '"]');
+  chart.querySelectorAll(".con").forEach(c => c.classList.toggle("on", c === ks));
+  let best = null, bd = 1e9; ks.querySelectorAll(".star,.name").forEach(c => { const x = +(c.getAttribute("cx") || c.getAttribute("x")), y = +(c.getAttribute("cy") || c.getAttribute("y") - 26), d = Math.hypot(x - C, y - C); if (c.classList.contains("star") && d < bd) { bd = d; best = [x, y]; } });
+  if (!best) return;
+  const ux = (best[0] - C) / bd, uy = (best[1] - C) / bd, a = [C + ux * 17, C + uy * 17], b = [best[0] - ux * 13, best[1] - uy * 13], m = [(a[0] + b[0]) / 2 - uy * bd * .16, (a[1] + b[1]) / 2 + ux * bd * .16];
+  const p = $("course"); p.setAttribute("d", "M" + a + "Q" + m + " " + b); p.style.stroke = col(s.id);
+}
+function tip(star) {
+  const t = $("tip"); if (!t) return; if (!star) { t.innerHTML = ""; return; }
+  const txt = star.dataset.t; t.innerHTML = '<rect height="30" rx="3"/><text>' + esc(txt) + "</text>";
+  const w = t.lastChild.getComputedTextLength() + 22, x = Math.min(752 - w / 2, Math.max(8 + w / 2, +star.getAttribute("cx"))), y = +star.getAttribute("cy") - 46;
+  t.firstChild.setAttribute("width", w); t.firstChild.setAttribute("x", x - w / 2); t.firstChild.setAttribute("y", y); t.lastChild.setAttribute("x", x); t.lastChild.setAttribute("y", y + 21);
+}
+chart.addEventListener("pointerover", e => tip(e.target.closest(".star")));
+chart.addEventListener("pointerleave", () => tip(null));
+chart.addEventListener("click", e => {
+  const c = e.target.closest(".con"); if (!c) return;
+  if (arranging) finishArrange(); clearSearch(false); show(c.dataset.s);
+  $("tabbar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+});
+
+/* ---------- Kacheln ---------- */
+function card(i, s) {
+  const parts = (i.info || "").split(" · ").filter(Boolean), desc = parts.shift() || "";
+  const tags = parts.map(t => el("span", { className: /KI-Feedback/i.test(t) ? "ki" : "", textContent: t }));
+  if (i.own) tags.unshift(el("span", { className: "own", textContent: "selbst gebaut" }));
+  const homes = homesOf(i), own = s.id === "meine" && homes.length ? homes[0] : s;
+  const c = el("article", { className: "card" }, [
+    html("div", "ico", symbolOf(i.icon)),
+    el("h3", {}, [el("a", { className: "card-link", href: i.href, textContent: i.title })]),
+    el("p", { className: "desc", textContent: desc }),
+    ...(tags.length ? [el("div", { className: "tags" }, tags)] : [])]);
+  c.style.setProperty("--k", col(own.id));
+  if (i.link) { const t = i.link.t.replace(/^📱\s*/u, ""), a = el("a", { className: "pair", href: i.link.href }); a.innerHTML = (/QR/.test(t) ? svgIcon("qr-code") : ""); a.append(t); c.append(a); }
+  c.append(html("div", "homes", homes.map(h => "<span>" + planet(h.id) + esc(h.title) + "</span>").join("")));
+  return c;
+}
+
+/* ---------- Kacheln bearbeiten ----------
+   Wie auf der echten Startseite, aber NUR ZUM AUSPROBIEREN: gespeicherte Änderungen werden gelesen, nie geschrieben. */
+const EDIT_KEYS = [1, 2, 3, 4, 5, 6, 7, 8].map(n => "lw-kacheln-" + n);
+const unpack = s => decodeURIComponent(escape(atob(s)));
+const TEACHER = (() => { try { return !!localStorage.getItem("lw-teacher"); } catch (e) { return false; } })();
+const splitInfo = info => { const p = (info || "").split(" · ").filter(Boolean); return { d: p.shift() || "", g: p }; };
+const ORIG = new Map();
+SECTIONS.forEach(s => s.items.forEach(i => { if (!ORIG.has(i.href)) ORIG.set(i.href, { title: i.title, info: i.info || "", icon: i.icon || "" }); }));
+let EDIT = { t: {}, o: {} }, touched = false;
+try { const c = JSON.parse(localStorage.getItem("lw-kacheln") || "null"); if (c && c.t && c.o) EDIT = c; } catch (e) {}
+function applyEdits() {
+  const seen = new Set();
+  SECTIONS.forEach(s => {
+    s.items.forEach(i => {
+      if (seen.has(i)) return; seen.add(i);
+      const o = ORIG.get(i.href), e = EDIT.t[i.href] || {}, oi = splitInfo(o.info);
+      i.title = e.n || o.title; i.icon = e.b || o.icon;
+      i.info = [e.d || oi.d, ...(e.g != null ? e.g.split("|").filter(Boolean) : oi.g)].join(" · ");
+    });
+    const ord = EDIT.o[s.id] || null;
+    s.items.sort((x, y) => { if (ord) { const a = ord.indexOf(x.href), c = ord.indexOf(y.href); if (a !== -1 || c !== -1) return (a === -1 ? 1e4 : a) - (c === -1 ? 1e4 : c); } return byTitle(x, y); });
+  });
+}
+async function loadEdits() {
+  if (!window.LW_TOOLS_API) return;
+  try {
+    const j = await (await fetch(window.LW_TOOLS_API, { method: "POST", body: JSON.stringify({ action: "acaCfgGet" }) })).json(); if (!j.ok || touched) return;
+    const text = EDIT_KEYS.map(k => Array.isArray((j.cfg || {})[k]) ? j.cfg[k].join("") : "").join("");
+    const next = text ? JSON.parse(unpack(text)) : { t: {}, o: {} }; if (!next.t || !next.o || touched) return;
+    if (JSON.stringify(next) !== JSON.stringify(EDIT)) { EDIT = next; applyEdits(); if (!arranging) { build(); if (q.value.trim()) search(); else show(current); } }
+  } catch (e) {}
+}
+let toastTimer = 0;
+function toast(msg) { const x = $("toast"); x.textContent = msg; x.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => x.hidden = true, 3600); }
+const TRIED = "Nur ausprobiert: Beim nächsten Laden ist alles wie vorher.";
+
+let arranging = null, current = SECTIONS[0].id;
+function tile(i, s, inSearch) {
+  const c = card(i, s);
+  if (arranging === s.id && !inSearch) {
+    const pos = s.items.indexOf(i), mv = el("div", { className: "mover" });
+    [["arrow-left", -1, "nach vorne"], ["arrow-right", 1, "nach hinten"]].forEach(([ic, d, l]) => mv.append(el("button", { type: "button", className: "btn", innerHTML: svgIcon(ic), ariaLabel: i.title + " " + l + " verschieben", disabled: pos + d < 0 || pos + d >= s.items.length, onclick: () => moveTile(s, i.href, d) })));
+    c.querySelector(".homes").replaceWith(mv);
+  } else if (TEACHER) {
+    c.querySelector("h3").style.paddingRight = "0";
+    c.append(el("button", { type: "button", className: "pen", title: "Kachel bearbeiten", ariaLabel: i.title + " bearbeiten", innerHTML: svgIcon("pencil"), onclick: () => openEditor(i.href) }));
+  }
+  return c;
+}
+function arrangeBar(s) {
+  if (!TEACHER || s.items.length < 2) return [];
+  if (arranging !== s.id) return [el("button", { type: "button", className: "btn", innerHTML: svgIcon("arrow-up-down") + "Reihenfolge ändern", onclick: () => { clearSearch(false); arranging = s.id; rebuild(); } })];
+  return [el("div", { className: "arr" }, [
+    el("button", { type: "button", className: "btn", textContent: "Alphabetisch sortieren", onclick: () => { if (!confirm("Die eigene Reihenfolge in „" + s.title + "“ löschen und wieder alphabetisch sortieren?")) return; touched = true; delete EDIT.o[s.id]; applyEdits(); rebuild(); } }),
+    el("button", { type: "button", className: "btn full", textContent: "Fertig", onclick: finishArrange })])];
+}
+function heading(title, intro, id, extra) {
+  const h = el("h2", { innerHTML: title }); h.style.setProperty("--k", col(id));
+  return el("div", { className: "intro-row" }, [el("div", {}, [h, ...(intro ? [el("p", { className: "intro", textContent: intro })] : [])]), ...extra]);
+}
+const results = el("section", { className: "panel", id: "p-search", hidden: true });
+panels.append(results);
+function build() {
+  tabs.replaceChildren(); panels.querySelectorAll(".panel:not(#p-search)").forEach(n => n.remove());
+  SECTIONS.forEach(s => {
+    const b = el("button", { type: "button", role: "tab", id: "tab-" + s.id, innerHTML: planet(s.id) + esc(s.title) + '<span class="n">' + s.items.length + "</span>", onclick: () => { if (arranging) finishArrange(); clearSearch(false); show(s.id); } });
+    b.style.setProperty("--k", col(s.id)); b.setAttribute("aria-controls", "p-" + s.id); tabs.append(b);
+    const grid = el("div", { className: "grid" + (arranging === s.id ? " arranging" : "") }, s.items.map(i => tile(i, s, false)));
+    if (s.placeholder) grid.append(html("div", "placeholder", "<b>Noch unkartiert</b><span>" + s.placeholder.s.replace("<code>", "<code>„").replace("</code>", "“</code>") + "</span>"));
+    const p = el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [heading("Kurs gesetzt: <span>" + esc(s.title) + "</span>", s.intro, s.id, arrangeBar(s)), grid]);
+    p.setAttribute("aria-labelledby", "tab-" + s.id); panels.insertBefore(p, results);
+  });
+  drawChart();
+}
+function rebuild() { build(); show(current); }
+function moveTile(s, href, d) {
+  const i = s.items.findIndex(x => x.href === href), j = i + d; if (i < 0 || j < 0 || j >= s.items.length) return;
+  touched = true; [s.items[i], s.items[j]] = [s.items[j], s.items[i]]; EDIT.o[s.id] = s.items.map(x => x.href); rebuild();
+  const m = document.querySelectorAll("#p-" + s.id + " .mover")[j]; if (m) m.querySelectorAll("button")[d < 0 ? 0 : 1].focus();
+}
+function finishArrange() { arranging = null; rebuild(); if (touched) toast(TRIED); }
+
+const editor = $("editor"); let editHref = "", editIcon = "";
+const EMOJI = Object.keys(SYMBOL).filter((e, n, a) => a.findIndex(x => SYMBOL[x] === SYMBOL[e]) === n);
+function markIcon() { $("edEmo").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", SYMBOL[b.dataset.e] === SYMBOL[key(editIcon)])); }
+EMOJI.forEach(x => { const b = el("button", { type: "button", innerHTML: svgIcon(SYMBOL[x]), ariaLabel: "Symbol " + SYMBOL[x], onclick: () => { editIcon = x; markIcon(); } }); b.dataset.e = x; $("edEmo").append(b); });
+function openEditor(href) {
+  const it = SECTIONS.flatMap(s => s.items).find(x => x.href === href); if (!it) return;
+  const inf = splitInfo(it.info); editHref = href; editIcon = it.icon;
+  $("edName").value = it.title; $("edDesc").value = inf.d;
+  ["edTag1", "edTag2", "edTag3"].forEach((id, n) => $(id).value = inf.g[n] || "");
+  $("edMsg").textContent = "In der Vorschau wird nichts gespeichert."; $("edReset").hidden = !EDIT.t[href]; markIcon(); editor.showModal();
+}
+function redraw() { touched = true; applyEdits(); build(); if (q.value.trim()) search(); else show(current); editor.close(); toast(TRIED); }
+$("edCancel").onclick = () => editor.close();
+$("edSave").onclick = () => {
+  const o = ORIG.get(editHref), oi = splitInfo(o.info), name = $("edName").value.trim(), desc = $("edDesc").value.trim();
+  if (!name) { $("edMsg").textContent = "Bitte einen Namen eingeben."; $("edName").focus(); return; }
+  const g = [...["edTag1", "edTag2", "edTag3"].map(id => $(id).value.trim().replace(/[|·]/g, "/")).filter(Boolean), ...oi.g.slice(3)].join("|"), e = {};
+  if (name !== o.title) e.n = name; if (desc && desc !== oi.d) e.d = desc; if (g !== oi.g.join("|")) e.g = g; if (key(editIcon) !== key(o.icon)) e.b = editIcon;
+  if (Object.keys(e).length) EDIT.t[editHref] = e; else delete EDIT.t[editHref]; redraw();
+};
+$("edReset").onclick = () => { if (!confirm("Diese Kachel auf das Original zurücksetzen? Name, Beschreibung, Schildchen und Symbol gehen dabei verloren.")) return; delete EDIT.t[editHref]; redraw(); };
+
+/* ---------- Reiter und Suche ---------- */
+function show(id) {
+  if (!SECTIONS.some(s => s.id === id)) id = SECTIONS[0].id;
+  current = id; results.hidden = true; chart.classList.remove("searching");
+  SECTIONS.forEach(s => { const on = s.id === id, t = $("tab-" + s.id); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("p-" + s.id).hidden = !on; });
+  plotCourse(); try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+tabs.addEventListener("keydown", e => {
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
+  const k = [...tabs.children].indexOf(document.activeElement), n = (k + d + SECTIONS.length) % SECTIONS.length; tabs.children[n].click(); tabs.children[n].focus();
+});
+function clearSearch(redrawTab = true) { q.value = ""; qClear.hidden = true; if (redrawTab) show(current); }
+function search() {
+  const raw = q.value.trim(), t = raw.toLowerCase(); qClear.hidden = !raw; if (!t) { show(current); return; }
+  const hits = [], seen = new Set();
+  [...SECTIONS.slice(1), SECTIONS[0]].forEach(s => s.items.forEach(i => { if (!seen.has(i.href) && (i.title + " " + (i.info || "") + " " + s.title).toLowerCase().includes(t)) { seen.add(i.href); hits.push([i, s]); } }));
+  hits.sort((a, b) => byTitle(a[0], b[0]));
+  SECTIONS.forEach(s => { $("tab-" + s.id).setAttribute("aria-selected", false); $("p-" + s.id).hidden = true; });
+  chart.classList.add("searching");
+  chart.querySelectorAll(".star").forEach(c => c.classList.toggle("hit", seen.has(c.dataset.h)));
+  chart.querySelectorAll(".con").forEach(c => c.classList.toggle("hits", !!c.querySelector(".hit.star")));
+  const cur = SECTIONS.find(s => s.id === current), back = el("button", { type: "button", className: "btn", textContent: "Zurück zu „" + cur.title + "“", onclick: () => clearSearch() });
+  results.replaceChildren(...(hits.length
+    ? [heading((hits.length === 1 ? "Ein Stern" : hits.length + " Sterne") + " gesichtet für „" + esc(raw) + "“", "", "meine", [back]), el("div", { className: "grid" }, hits.map(([i, s]) => tile(i, s, true)))]
+    : [heading("Keine Treffer in diesem Sektor", "", "meine", [back]), el("p", { className: "empty", textContent: "Zu „" + raw + "“ gibt es noch keine Seite. Probier ein kürzeres Stichwort, zum Beispiel „Past“ oder „QR“." })]));
+  results.hidden = false;
+}
+qClear.addEventListener("click", () => { clearSearch(); q.focus(); });
+q.addEventListener("input", () => { if (arranging) { arranging = null; build(); } search(); });
+q.addEventListener("keydown", e => { if (e.key === "Escape" && q.value) { e.preventDefault(); clearSearch(); } });
+
+applyEdits(); build(); show(location.hash.slice(1)); loadEdits();
+}
+</script>
+<script src="/timer-widget.js?v=20261202-2" defer></script>
+</body>
+</html>
