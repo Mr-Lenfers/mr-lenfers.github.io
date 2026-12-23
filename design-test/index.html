@@ -63,7 +63,8 @@ h1{font:700 clamp(40px,5.4vw,70px)/1 var(--head);letter-spacing:-.022em;margin:0
 .con .hit{fill:transparent}
 .con .edge{stroke:currentColor;stroke-width:1.4;opacity:.42;transition:opacity .2s,stroke-width .2s}
 .con .star{fill:currentColor}
-.con .minor{fill:var(--sky);stroke:currentColor;stroke-width:1.4}
+.con .minor{fill:currentColor;opacity:.75}
+.con .fig{fill:currentColor;opacity:.09;transition:opacity .2s}.con:hover .fig{opacity:.16}.con.on .fig{opacity:.2}
 .con .open{fill:var(--sky);stroke:currentColor;stroke-width:1.6;stroke-dasharray:2.6 2.6}
 .chart .con .name{fill:currentColor;font-size:22px;font-weight:700;text-anchor:middle}
 .chart .con .aka{font-size:15.5px;font-weight:500;text-anchor:middle}
@@ -79,19 +80,21 @@ h1{font:700 clamp(40px,5.4vw,70px)/1 var(--head);letter-spacing:-.022em;margin:0
 /* Reiter */
 .tabbar{position:sticky;top:0;z-index:5;background:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;margin:0 -14px}
-.tabs button{display:flex;align-items:center;gap:8px;border:0;border-bottom:3px solid transparent;background:none;padding:11px 14px 9px;min-height:50px;font:600 17px var(--head);color:var(--mut);white-space:nowrap}
+.tabs button{display:flex;align-items:center;gap:8px;border:0;border-bottom:3px solid transparent;background:none;padding:9px 14px 7px;min-height:56px;font:600 17px var(--head);color:var(--mut);white-space:nowrap}
 .tabs button:hover{color:var(--k)}
 .tabs button[aria-selected=true]{color:var(--k);border-bottom-color:var(--k)}
 .tabs .n{font:500 14px var(--body);opacity:.85}
-.pl{width:26px;height:26px;flex:none;color:var(--k);overflow:visible}
-.pl .orb{transform-origin:12px 12px;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-button:hover>.pl .orb,.card:hover .pl .orb{transform:rotate(180deg)}
+.sg{width:36px;height:36px;flex:none;color:var(--k);overflow:visible}
+.sg .fig{fill:currentColor;opacity:.16}.sg circle{fill:currentColor}
+.sg .ln{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tabs button[aria-selected=true] .fig{opacity:.32}
 
 /* Kacheln: Planquadrate */
 #panels{padding-top:30px;padding-bottom:64px}
-.intro-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin:0 0 22px}
+.intro-row{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin:0 0 22px}
 .intro-row h2{font:700 30px/1.15 var(--head);letter-spacing:-.01em;margin:0 0 5px}
 .intro-row h2 span{color:var(--k)}
+.big{line-height:0}.big .sg{width:76px;height:76px}.big .ln{stroke-width:1.7}.ttl{flex:1 1 200px}
 .intro{margin:0;color:var(--mut);max-width:46em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding:1px 0 0 1px}
 .card,.placeholder{margin:-1px 0 0 -1px;border:1px solid var(--line);padding:22px 22px 18px}
@@ -109,7 +112,7 @@ button:hover>.pl .orb,.card:hover .pl .orb{transform:rotate(180deg)}
 .tags span.own{border-color:var(--ink);font-weight:600}.tags span.ki{border-color:var(--academies);color:var(--academies);font-weight:600}
 .pair{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--k);text-underline-offset:4px;padding:3px 0}
 .homes{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut)}
-.homes span{display:inline-flex;align-items:center;gap:5px}.homes .pl{width:21px;height:21px}
+.homes span{display:inline-flex;align-items:center;gap:5px}.homes .sg{width:25px;height:25px}.homes .ln{stroke-width:1.2}
 .placeholder{display:flex;flex-direction:column;justify-content:center;gap:7px;border-style:dashed;border-color:var(--line2);color:var(--mut);font-size:15px}
 .placeholder b{font:650 20px/1.22 var(--head);color:var(--ink)}
 .placeholder code{font:inherit;font-weight:600;color:var(--ink)}
@@ -142,7 +145,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 footer button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:26px}.chart{max-width:540px;margin:0 auto}}
-@media(max-width:640px){.tabbar{position:static}.tabs button{padding:9px 14px 7px;min-height:46px}.preview a{margin-left:0}.ed-row{grid-template-columns:1fr}.sub{margin-bottom:22px}
+@media(max-width:640px){.tabbar{position:static}.tabs{margin:0 -9px}.tabs button{padding:7px 9px 5px;min-height:46px;gap:6px}.tabs .sg{width:30px;height:30px}.big .sg{width:60px;height:60px}.intro-row h2{font-size:26px}.preview a{margin-left:0}.ed-row{grid-template-columns:1fr}.sub{margin-bottom:22px}
   .chart .con .name{font-size:27px}.month,.chart .here{font-size:20px}.chart .con .aka{display:none}.chart .today text{font-size:19px}.dust{opacity:.6}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -240,26 +243,25 @@ const symbolOf = e => svgIcon(SYMBOL[key(e)] || "orbit");
 document.querySelectorAll("svg[data-i]").forEach(s => { s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = SHAPES[s.dataset.i]; });
 
 /* ---------- Sternbilder ----------
-   Jeder Reiter ist ein Sternbild, jede Seite darin ein Stern. Kommen Seiten dazu, wachsen neue Sterne auf den Linien.
-   at = Mitte auf der Karte, v = Eckpunkte, e = Linien, tilt = Neigung der Planetenringe */
+   Jeder Reiter ist ein Sternbild, jede Seite darin ein großer Stern. Dieselbe Zeichnung ist auch das Symbol im Reiter.
+   at = Mitte auf der Karte, v = Eckpunkte, e = Linien, f = getönte Flächen, h = Loch in der Fläche, d = sichtbare Sterne,
+   p = welche Eckpunkte zuerst eine Seite bekommen, s = Sterne im kleinen Symbol, open = Platz für die nächste Seite.
+   Kommen mehr Seiten dazu als Eckpunkte da sind, wachsen neue Sterne auf den Linien. */
 const SKY = {
-  meine:     { aka: "das Neuland", at: [374, 188], tilt: -24, v: [[-62, 18], [8, -34], [66, 12]], e: [[0, 1], [1, 2]], open: 2 },
-  englisch:  { aka: "die Teekanne", at: [505, 276], tilt: -24, v: [[50, -48], [12, -10], [92, -10], [0, 50], [104, 50], [-44, -6], [138, -4], [136, 32]], e: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [1, 5], [5, 3], [2, 6], [6, 7], [7, 4]] },
-  escape:    { aka: "der Schlüssel", at: [532, 482], tilt: 22, v: [[-84, 0], [-56, -30], [-28, 0], [-56, 30], [84, 0], [84, 32], [46, 0], [46, 26]], e: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 6], [6, 4], [4, 5], [6, 7]] },
-  academies: { aka: "der Doktorhut", at: [380, 556], tilt: 12, v: [[-72, 0], [0, -30], [72, 0], [0, 30], [72, 46]], e: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4]] },
-  werkzeuge: { aka: "der Hammer", at: [226, 474], tilt: -40, v: [[-22, -64], [44, -40], [32, -8], [-34, -32], [-62, -66], [-4, -20], [-42, 74]], e: [[0, 1], [1, 2], [2, 5], [5, 3], [3, 4], [4, 0], [5, 6]] },
-  deutsch:   { aka: "die Schreibfeder", at: [224, 276], tilt: 34, v: [[-58, 62], [58, -62], [-32, 32], [-20, -16], [22, 26]], e: [[0, 2], [2, 3], [3, 1], [1, 4], [4, 2], [2, 1]] },
+  meine: {"aka":"das Neuland","at":[350,152],"v":[[-28,-52],[-28,-43],[-7,-50],[17,-39],[42,-46],[42,-8],[17,-1],[-7,-13],[-28,-6],[-28,43],[-55,52],[-1,50]],"e":[[0,1],[1,8],[8,9],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[10,9],[9,11]],"f":[[1,2,3,4,5,6,7,8]],"p":[0,5,2,7,3,6,9,8],"open":4,"d":[0,2,3,4,5,6,7,8,9,10,11],"s":[0,4,5,9]},
+  deutsch: {"aka":"die Schreibfeder","at":[214,250],"v":[[-49,62],[-39,42],[-31,48],[-26,33],[-29,12],[-19,-13],[4,-37],[33,-51],[56,-57],[46,-25],[29,2],[16,1],[15,16],[-5,31],[-7,9],[18,-21]],"e":[[0,1],[1,3],[3,2],[2,0],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,3],[3,14],[14,15],[15,8],[14,5],[15,6],[14,12],[15,10]],"f":[[3,4,5,6,7,8,9,10,11,12,13],[0,1,3,2]],"p":[0,8,5,10,3,6,13,15,12,14],"d":[0,3,4,5,6,7,8,9,10,12,13,14,15],"s":[0,3,8]},
+  englisch: {"aka":"die Teekanne","at":[536,250],"v":[[0,-59],[-28,-40],[28,-40],[-46,-15],[-48,13],[-31,40],[31,40],[48,13],[46,-15],[-92,-31],[-75,-39],[-64,-11],[-74,11],[70,-29],[89,-7],[75,18]],"e":[[1,0],[0,2],[2,1],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,2],[3,11],[11,10],[10,9],[9,12],[12,4],[8,13],[13,14],[14,15],[15,7]],"f":[[0,1,3,4,5,6,7,8,2],[3,11,10,9,12,4]],"p":[0,9,5,6,14,3,8,1,2,4,7,13,15,12],"d":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"s":[0,9,5,6,14]},
+  escape: {"aka":"der Schlüssel","at":[556,458],"v":[[-42,-16],[-67,-22],[-88,-8],[-93,16],[-80,37],[-55,43],[-34,29],[-29,12],[50,-2],[53,15],[67,13],[64,-4],[78,-7],[82,18],[98,15],[91,-23],[-32,-2],[-65,-1],[-75,13],[-61,23],[-51,9]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,0],[17,18],[18,19],[19,20],[20,17]],"f":[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]],"h":[17,18,19,20],"p":[3,15,1,14,5,9,16,8,12],"d":[0,1,2,3,4,5,6,9,10,13,14,15],"s":[3,15,14]},
+  academies: {"aka":"der Doktorhut","at":[374,544],"v":[[0,-41],[79,-9],[0,23],[-79,-9],[-43,7],[-43,34],[-22,47],[0,51],[22,47],[43,34],[43,7],[0,-9],[79,27],[72,47],[86,47]],"e":[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[11,1],[1,12],[12,13],[13,14],[14,12]],"f":[[0,1,2,3],[4,5,6,7,8,9,10,2]],"p":[0,3,2,12,1,7,5,9],"d":[0,1,2,3,5,6,7,8,9,11,12],"s":[0,3,1,12]},
+  werkzeuge: {"aka":"der Werkzeuggürtel","at":[218,452],"v":[[-72,-20],[-52,0],[-42,-18],[-34,-26],[46,54],[54,46],[-26,-34],[-18,-42],[8,-51],[-15,-61],[-34,-53],[-56,-32],[37,-61],[17,-52],[11,-37],[12,-21],[-49,39],[-50,50],[-39,49],[21,-12],[37,-11],[52,-17],[61,-37],[40,-27],[27,-40]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,0],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,12]],"f":[[0,1,2,3,4,5,6,7,8,9,10,11],[12,13,14,15,16,17,18,19,20,21,22,23,24]],"p":[0,8,4,17,12,22,1,10,14,20],"d":[0,1,4,5,7,8,10,11,12,14,17,20,22,23],"s":[0,8,17,22]}
 };
-const skyOf = id => SKY[id] || { aka: "", at: [380, 380], tilt: 0, v: [[0, 0]], e: [] };
+const skyOf = id => SKY[id] || { aka: "", at: [380, 380], v: [[0, 0]], e: [], f: [], p: [0], d: [0], s: [0] };
 const col = id => "var(--" + (SKY[id] ? id : "ink") + ")";
-function planet(id) {
-  const t = skyOf(id).tilt, n = SECTIONS.findIndex(s => s.id === id);
-  const ring = '<g transform="rotate(' + t + ' 12 12)">';
-  return '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true" style="--k:' + col(id) + '"><g>' + ring +
-    '<ellipse cx="12" cy="12" rx="11" ry="3.7" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
-    '</g></g><circle cx="12" cy="12" r="6.6" fill="currentColor"/><g>' + ring +
-    '<path d="M1 12a11 3.7 0 0 0 22 0" fill="none" stroke="var(--paper)" stroke-width="4"/><path d="M1 12a11 3.7 0 0 0 22 0" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-    '<circle class="orb" cx="' + (n % 2 ? 22.4 : 1.6) + '" cy="12" r="2" fill="currentColor"/></g></g></svg>';
+const area = (k, P) => '<path class="fig" fill-rule="evenodd" d="' + [...k.f, ...(k.h ? [k.h] : [])].map(l => "M" + l.map(n => P[n]).join("L") + "Z").join("") + '"/>';
+function sign(id) {
+  const k = skyOf(id), xs = k.v.map(p => p[0]), ys = k.v.map(p => p[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y, m = Math.max(w, h, 1), g = m * .09;
+  return '<svg class="sg" viewBox="' + [x - g - (m - w) / 2, y - g - (m - h) / 2, m + 2 * g, m + 2 * g].join(" ") + '" aria-hidden="true" style="--k:' + col(id) + '">' + area(k, k.v) +
+    '<path class="ln" d="' + k.e.map(([a, b]) => "M" + k.v[a] + "L" + k.v[b]).join("") + '"/>' + k.s.map(n => '<circle cx="' + k.v[n][0] + '" cy="' + k.v[n][1] + '" r="' + (m * .062).toFixed(1) + '"/>').join("") + "</svg>";
 }
 
 const $ = id => document.getElementById(id);
@@ -272,14 +274,12 @@ const homesOf = i => SECTIONS.filter(s => s.id !== "meine" && s.items.some(x => 
 
 /* ---------- Karte zeichnen ---------- */
 function starsFor(sky, n) {
-  const v = sky.v.map(p => [...p]); let e = sky.e.map(x => [...x]);
-  const main = v.length - (sky.open != null ? 1 : 0);
-  while (v.length - (sky.open != null ? 1 : 0) < n) {
+  const v = sky.v.map(p => [...p]), e = sky.e.map(x => [...x]), order = [...sky.p, ...sky.d.filter(k => !sky.p.includes(k))].filter(k => k !== sky.open);
+  while (order.length < n) {
     let best = 0, len = -1;
     e.forEach(([a, b], k) => { const d = Math.hypot(v[a][0] - v[b][0], v[a][1] - v[b][1]); if (d > len) { len = d; best = k; } });
-    const [a, b] = e[best]; v.push([(v[a][0] + v[b][0]) / 2, (v[a][1] + v[b][1]) / 2]); e.splice(best, 1, [a, v.length - 1], [v.length - 1, b]);
+    const [a, b] = e[best]; v.push([(v[a][0] + v[b][0]) / 2, (v[a][1] + v[b][1]) / 2]); e.splice(best, 1, [a, v.length - 1], [v.length - 1, b]); order.push(v.length - 1);
   }
-  const order = v.map((_, k) => k).filter(k => k !== sky.open);
   return { v, e, order };
 }
 const C = 380, polar = (r, deg) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
@@ -299,11 +299,11 @@ function drawChart() {
   SECTIONS.forEach(s => {
     const k = skyOf(s.id), { v, e, order } = starsFor(k, s.items.length), [cx, cy] = k.at, low = Math.max(...v.map(p => p[1])), P2 = v.map(p => [p[0] + cx, p[1] + cy]);
     const xs = P2.map(p => p[0]), ys = P2.map(p => p[1]), x0 = Math.min(...xs) - 16, y0 = Math.min(...ys) - 16;
-    const mid = s.id === "englisch" ? cx + 48 : cx;
-    o += '<g class="con" data-s="' + s.id + '" style="--k:' + col(s.id) + '"><rect class="hit" x="' + x0 + '" y="' + y0 + '" width="' + (Math.max(...xs) + 16 - x0) + '" height="' + (cy + low + 56 - y0) + '"/>' +
+    const mid = cx;
+    o += '<g class="con" data-s="' + s.id + '" style="--k:' + col(s.id) + '"><rect class="hit" x="' + x0 + '" y="' + y0 + '" width="' + (Math.max(...xs) + 16 - x0) + '" height="' + (cy + low + 56 - y0) + '"/>' + area(k, P2) +
       e.map(([a, b]) => '<path class="edge" d="M' + P2[a] + "L" + P2[b] + '"/>').join("") +
-      order.map((p, n) => { const it = s.items[n]; return it ? '<circle class="star" data-h="' + esc(it.href) + '" data-t="' + esc(it.title) + '" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="' + (n % 3 ? 5.6 : 7.4) + '"/>' : '<circle class="minor" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="3.2"/>'; }).join("") +
-      (k.open != null ? '<path class="edge" stroke-dasharray="3 5" d="M' + P2[k.open] + "L" + P2[0] + '"/><circle class="open" cx="' + P2[k.open][0] + '" cy="' + P2[k.open][1] + '" r="7"/>' : "") +
+      order.map((p, n) => { const it = s.items[n]; return it ? '<circle class="star" data-h="' + esc(it.href) + '" data-t="' + esc(it.title) + '" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="' + (n % 3 ? 5.4 : 6.8) + '"/>' : '<circle class="minor" cx="' + P2[p][0] + '" cy="' + P2[p][1] + '" r="2.6"/>'; }).join("") +
+      (k.open != null ? '<circle class="open" cx="' + P2[k.open][0] + '" cy="' + P2[k.open][1] + '" r="7"/>' : "") +
       '<text class="name" x="' + mid + '" y="' + (cy + low + 33) + '">' + esc(s.title) + '</text><text class="aka" x="' + mid + '" y="' + (cy + low + 52) + '">' + esc(k.aka) + "</text></g>";
   });
   o += '<circle cx="380" cy="380" r="4.5" fill="var(--ink)"/><circle cx="380" cy="380" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text class="here" x="402" y="385">Du bist hier</text><g class="tip" id="tip"></g>';
@@ -345,7 +345,7 @@ function card(i, s) {
     ...(tags.length ? [el("div", { className: "tags" }, tags)] : [])]);
   c.style.setProperty("--k", col(own.id));
   if (i.link) { const t = i.link.t.replace(/^📱\s*/u, ""), a = el("a", { className: "pair", href: i.link.href }); a.innerHTML = (/QR/.test(t) ? svgIcon("qr-code") : ""); a.append(t); c.append(a); }
-  c.append(html("div", "homes", homes.map(h => "<span>" + planet(h.id) + esc(h.title) + "</span>").join("")));
+  c.append(html("div", "homes", homes.map(h => "<span>" + sign(h.id) + esc(h.title) + "</span>").join("")));
   return c;
 }
 
@@ -405,20 +405,20 @@ function arrangeBar(s) {
     el("button", { type: "button", className: "btn", textContent: "Alphabetisch sortieren", onclick: () => { if (!confirm("Die eigene Reihenfolge in „" + s.title + "“ löschen und wieder alphabetisch sortieren?")) return; touched = true; delete EDIT.o[s.id]; applyEdits(); rebuild(); } }),
     el("button", { type: "button", className: "btn full", textContent: "Fertig", onclick: finishArrange })])];
 }
-function heading(title, intro, id, extra) {
+function heading(title, intro, id, extra, big) {
   const h = el("h2", { innerHTML: title }); h.style.setProperty("--k", col(id));
-  return el("div", { className: "intro-row" }, [el("div", {}, [h, ...(intro ? [el("p", { className: "intro", textContent: intro })] : [])]), ...extra]);
+  return el("div", { className: "intro-row" }, [...(big ? [html("div", "big", sign(id))] : []), el("div", { className: "ttl" }, [h, ...(intro ? [el("p", { className: "intro", textContent: intro })] : [])]), ...extra]);
 }
 const results = el("section", { className: "panel", id: "p-search", hidden: true });
 panels.append(results);
 function build() {
   tabs.replaceChildren(); panels.querySelectorAll(".panel:not(#p-search)").forEach(n => n.remove());
   SECTIONS.forEach(s => {
-    const b = el("button", { type: "button", role: "tab", id: "tab-" + s.id, innerHTML: planet(s.id) + esc(s.title) + '<span class="n">' + s.items.length + "</span>", onclick: () => { if (arranging) finishArrange(); clearSearch(false); show(s.id); } });
+    const b = el("button", { type: "button", role: "tab", id: "tab-" + s.id, innerHTML: sign(s.id) + esc(s.title) + '<span class="n">' + s.items.length + "</span>", onclick: () => { if (arranging) finishArrange(); clearSearch(false); show(s.id); } });
     b.style.setProperty("--k", col(s.id)); b.setAttribute("aria-controls", "p-" + s.id); tabs.append(b);
     const grid = el("div", { className: "grid" + (arranging === s.id ? " arranging" : "") }, s.items.map(i => tile(i, s, false)));
     if (s.placeholder) grid.append(html("div", "placeholder", "<b>Noch unkartiert</b><span>" + s.placeholder.s.replace("<code>", "<code>„").replace("</code>", "“</code>") + "</span>"));
-    const p = el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [heading("Kurs gesetzt: <span>" + esc(s.title) + "</span>", s.intro, s.id, arrangeBar(s)), grid]);
+    const p = el("section", { className: "panel", id: "p-" + s.id, role: "tabpanel" }, [heading("Kurs gesetzt: <span>" + esc(s.title) + "</span>", s.intro, s.id, arrangeBar(s), true), grid]);
     p.setAttribute("aria-labelledby", "tab-" + s.id); panels.insertBefore(p, results);
   });
   drawChart();
